@@ -179,6 +179,48 @@
     irPara(0);
   });
 
+  /* Texto que acende palavra por palavra conforme a rolagem (como no Skørd) */
+  var textos = reduzir.matches ? [] : document.querySelectorAll('.pagina p, .prop-texto p:last-child, .painel-lead');
+  var grupos = [];
+  Array.prototype.forEach.call(textos, function (p) {
+    var nos = [], walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) { nos.push(walker.currentNode); }
+    var palavras = [];
+    nos.forEach(function (no) {
+      var frag = document.createDocumentFragment();
+      no.textContent.split(/(\s+)/).forEach(function (parte) {
+        if (!parte) { return; }
+        if (/^\s+$/.test(parte)) { frag.appendChild(document.createTextNode(parte)); return; }
+        var s = document.createElement('span');
+        s.className = 'palavra';
+        s.textContent = parte;
+        palavras.push(s);
+        frag.appendChild(s);
+      });
+      no.parentNode.replaceChild(frag, no);
+    });
+    grupos.push({ p: p, palavras: palavras });
+  });
+  var acenderAgendado = false;
+  function acender() {
+    acenderAgendado = false;
+    var vh = window.innerHeight;
+    grupos.forEach(function (g) {
+      var r = g.p.getBoundingClientRect();
+      // começa quando o texto entra pela base da tela e termina quando o fim dele passa do meio
+      var progresso = (vh * 0.95 - r.top) / (r.height + vh * 0.35);
+      var n = Math.round(Math.max(0, Math.min(1, progresso)) * g.palavras.length);
+      g.palavras.forEach(function (s, i) { s.classList.toggle('acesa', i < n); });
+    });
+  }
+  if (grupos.length) {
+    window.addEventListener('scroll', function () {
+      if (!acenderAgendado) { acenderAgendado = true; window.requestAnimationFrame(acender); }
+    }, { passive: true });
+    window.addEventListener('resize', acender);
+    acender();
+  }
+
   /* Foto que não carrega vira um aviso com a descrição dela */
   document.querySelectorAll('.trilho img').forEach(function (img) {
     function trocar() {

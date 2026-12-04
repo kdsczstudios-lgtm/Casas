@@ -67,9 +67,7 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .menu-grade {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 32px;
   margin: 0 22px; padding: 18px 0 28px; border-top: 1px solid rgba(238, 241, 236, .2);
-  opacity: 0; transition: opacity .3s ease;
 }
-.topo.aberto .menu-grade { opacity: 1; transition: opacity .5s ease .15s; }
 .menu-grade ul { list-style: none; margin: 0; padding: 0; }
 .menu-grade a { color: var(--nevoa); text-decoration: none; }
 .menu-grade a:hover, .menu-grade a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -266,6 +264,34 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .texto-legal { max-width: 70ch; padding-top: 48px; padding-bottom: 72px; }
 .texto-legal h1 { font-size: clamp(36px, 5vw, 52px); margin: 24px 0 20px; }
 .texto-legal h2 { font-size: 26px; margin: 32px 0 8px; }
+
+/* Transições no estilo do Skørd: fade curto em cascata ao abrir a página,
+   texto que acende palavra por palavra conforme a rolagem e links do menu em cascata */
+@keyframes surgir { from { opacity: 0; } }
+@keyframes acender-video { from { opacity: 0; } }
+.hero-video { animation: acender-video 1.2s ease-out both; }
+.hero h1 .nome { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .5s both; }
+.hero h1 .tipo { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .65s both; }
+.hero-botao { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .8s both; }
+.hero-rodape { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .95s both; }
+.casas-capa h1 { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .1s both; }
+.casas-intro { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .2s both; }
+.indice li { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) both; }
+.indice li:nth-child(1) { animation-delay: .3s; }
+.indice li:nth-child(2) { animation-delay: .4s; }
+.indice li:nth-child(3) { animation-delay: .5s; }
+.palavra { opacity: .2; transition: opacity .3s ease; }
+.palavra.acesa { opacity: 1; }
+.menu-grade li, .menu-lateral p { opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+.topo.aberto .menu-grade li, .topo.aberto .menu-lateral p { opacity: 1; transform: none; transition: opacity .4s cubic-bezier(.5, 0, .88, .77), transform .5s cubic-bezier(.2, .7, .2, 1); }
+.topo.aberto .menu-principal li:nth-child(1) { transition-delay: .15s; }
+.topo.aberto .menu-principal li:nth-child(2) { transition-delay: .22s; }
+.topo.aberto .menu-lateral > :nth-child(1) { transition-delay: .25s; }
+.topo.aberto .menu-lateral li:nth-child(1) { transition-delay: .3s; }
+.topo.aberto .menu-lateral li:nth-child(2) { transition-delay: .35s; }
+.topo.aberto .menu-lateral li:nth-child(3) { transition-delay: .4s; }
+.topo.aberto .menu-lateral > :nth-child(3) { transition-delay: .45s; }
+.topo.aberto .menu-lateral > :nth-child(4) li { transition-delay: .5s; }
 
 /* Cabeçalho no celular: painel quase da largura da tela, menu em uma coluna */
 @media (max-width: 600px) {
