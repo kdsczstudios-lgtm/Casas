@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ybytu — Slow Country House, Campos do Jordão</title>
+  <meta name="description" content="Duas casas para famílias dentro do Parque Bambuí, em Campos do Jordão: a Casa do Bosque, para até 8 pessoas, e a Casa do Lago, para até 6.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <a class="marca" href="#inicio">Ybytu</a>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#conceito">Conceito</a></li>
+        <li><a href="casas.html">Casas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+    <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="media/lareira-poster.jpg" aria-hidden="true">
+      <source src="media/lareira.mp4" type="video/mp4">
+    </video>
+    <div class="hero-titulo">
+      <h1 id="titulo-hero"><span class="nome">Ybytu</span><span class="sep"> — </span><span class="tipo">Slow Country House</span></h1>
+    </div>
+    <a class="hero-botao" href="#conceito">Conhecer</a>
+    <div class="hero-rodape">
+      <p>Campos do Jordão</p>
+      <button class="hero-pausa" id="hero-pausa" type="button" aria-label="Pausar vídeo">
+        <svg class="icone-pausa" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
+        <svg class="icone-tocar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L5.2 1.5A.8.8 0 0 0 4 2.2z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <main id="conteudo">
+    <section class="conceito" id="conceito" aria-labelledby="titulo-conceito">
+      <div class="largura conceito-caixa">
+        <h2 id="titulo-conceito" class="so-leitor">Ybytu — Slow Country House</h2>
+        <div class="paginas" aria-roledescription="carrossel" aria-label="Sobre a Ybytu">
+          <div class="trilho" tabindex="0">
+            <div class="pagina" role="group" aria-roledescription="página" aria-label="1 de 3">
+              <figure class="pagina-foto">
+                <img src="media/conceito-1.webp" srcset="media/conceito-1-640.webp 640w, media/conceito-1.webp 1200w" sizes="(max-width: 860px) 90vw, 40vw" width="1200" height="1500" alt="Sol de fim de tarde atravessando as folhas das árvores do parque">
+              </figure>
+              <p>Existe um lugar na Mantiqueira <span class="grifo">onde o tempo anda mais devagar</span>. Uma casa inteira só para você e para quem você ama, sem pressa, sem agenda e sem dividir espaço. Aqui, o dia começa com um café sem hora marcada e termina na varanda, com o sol se pondo atrás da serra.</p>
+            </div>
+            <div class="pagina" role="group" aria-roledescription="página" aria-label="2 de 3">
+              <figure class="pagina-foto">
+                <img src="media/conceito-2.webp" srcset="media/conceito-2-640.webp 640w, media/conceito-2.webp 1200w" sizes="(max-width: 860px) 90vw, 40vw" width="1200" height="1500" loading="lazy" alt="Trator antigo estacionado no gramado, com hortênsias azuis em primeiro plano">
+              </figure>
+              <p>Entre um e outro, o campo se abre para ser vivido <span class="grifo">no seu ritmo</span>. Uma cavalgada pela manhã, uma trilha entre as árvores, um piquenique à beira do lago. As crianças descobrem os animais da Fazendinha, os adultos redescobrem o prazer de uma conversa longa à mesa. E, se a vontade for não fazer nada, a paisagem, o <span class="grifo">silêncio e o ar puro</span> da montanha já bastam.</p>
+            </div>
+            <div class="pagina" role="group" aria-roledescription="página" aria-label="3 de 3">
+              <figure class="pagina-foto">
+                <img src="media/conceito-3.webp" srcset="media/conceito-3-640.webp 640w, media/conceito-3.webp 1200w" sizes="(max-width: 860px) 90vw, 40vw" width="1200" height="1500" loading="lazy" alt="Hortênsias azuis no jardim, na luz baixa do fim do dia">
+              </figure>
+              <p>Não é apenas uma casa para temporada. É um <span class="grifo">convite para desacelerar</span>, respirar fundo e estar junto de verdade, com a natureza como protagonista e a hospitalidade Toriba cuidando dos detalhes. Você escolhe as experiências que quer viver, e nós organizamos tudo para que a sua única preocupação seja aproveitar.</p>
+            </div>
+          </div>
+          <div class="galeria-controles">
+            <button type="button" class="ant seta" aria-label="Página anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button type="button" class="prox seta" aria-label="Próxima página"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+        </div>
+        <a class="convite" href="casas.html">
+          <span>Seu refúgio privativo na Mantiqueira.</span>
+          <span>Venha viver o campo no seu tempo.</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="largura rodape-grade">
+      <p>Ybytu — Slow Country House, da Toriba Farm Living</p>
+      <p>Parque Bambuí, Alto do Lajeado, Campos do Jordão (SP)</p>
+      <p><a href="privacidade.html">Política de privacidade</a></p>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

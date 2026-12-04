@@ -1,0 +1,32 @@
+# Casas Toriba: segurança básica (guia regras-seguranca-site.md)
+
+# 1. Tudo em HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# 2. Cabeçalhos de segurança
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Fontes: Google Fonts. Todas as fotos e vídeos ficam no próprio site.
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; media-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
+</IfModule>
+
+# Cache do vídeo e das imagens
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType video/mp4 "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+Options -Indexes
+RedirectMatch 404 /\.git
+<FilesMatch "^(\.env|\.git|composer\.(json|lock)|.*\.(sql|log|bak|ini|md|zip))$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,174 @@
+(function () {
+  'use strict';
+
+  var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Cabeçalho: só entra quando a segunda página (Conceito) chega ao topo */
+  var topo = document.getElementById('topo');
+  var segunda = document.getElementById('conceito');
+  var agendado = false;
+  function atualizarTopo() {
+    agendado = false;
+    // Na página das casas não há capa: o cabeçalho entra logo ao abrir
+    var rolou = !segunda || segunda.getBoundingClientRect().top <= window.innerHeight * 0.2;
+    topo.classList.toggle('visivel', rolou);
+  }
+  window.addEventListener('scroll', function () {
+    if (!agendado) { agendado = true; window.requestAnimationFrame(atualizarTopo); }
+  }, { passive: true });
+  // Se alguém navegar pelo teclado até o menu, o cabeçalho aparece
+  topo.addEventListener('focusin', function () { topo.classList.add('visivel'); });
+
+  atualizarTopo();
+
+  /* Vídeo da capa: pausa se a pessoa pedir menos movimento */
+  var video = document.getElementById('hero-video');
+  var pausa = document.getElementById('hero-pausa');
+  function marcarPausa(pausado) {
+    pausa.classList.toggle('pausado', pausado);
+    pausa.setAttribute('aria-label', pausado ? 'Tocar vídeo' : 'Pausar vídeo');
+  }
+  if (video && reduzir.matches) { video.removeAttribute('autoplay'); video.pause(); marcarPausa(true); }
+  if (pausa) pausa.addEventListener('click', function () {
+    if (video.paused) {
+      var p = video.play();
+      if (p && p.catch) { p.catch(function () { marcarPausa(true); }); }
+      marcarPausa(false);
+    } else {
+      video.pause();
+      marcarPausa(true);
+    }
+  });
+
+  /* Abas das casas */
+  var abas = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selecionar(aba, focar) {
+    abas.forEach(function (outra) {
+      var ativa = outra === aba;
+      outra.setAttribute('aria-selected', String(ativa));
+      outra.tabIndex = ativa ? 0 : -1;
+      document.getElementById(outra.getAttribute('aria-controls')).hidden = !ativa;
+    });
+    if (focar) { aba.focus(); }
+  }
+  abas.forEach(function (aba, i) {
+    aba.addEventListener('click', function () {
+      selecionar(aba, false);
+      var id = aba.getAttribute('aria-controls');
+      try { history.replaceState(null, '', '#' + id); } catch (e) { /* sem histórico */ }
+    });
+    aba.addEventListener('keydown', function (ev) {
+      var alvo = null;
+      if (ev.key === 'ArrowRight') { alvo = abas[(i + 1) % abas.length]; }
+      if (ev.key === 'ArrowLeft') { alvo = abas[(i - 1 + abas.length) % abas.length]; }
+      if (ev.key === 'Home') { alvo = abas[0]; }
+      if (ev.key === 'End') { alvo = abas[abas.length - 1]; }
+      if (alvo) { ev.preventDefault(); selecionar(alvo, true); }
+    });
+  });
+  function abrirPeloEndereco() {
+    var id = window.location.hash.slice(1);
+    var aba = abas.filter(function (a) { return a.getAttribute('aria-controls') === id; })[0];
+    if (aba) {
+      selecionar(aba, false);
+      document.getElementById('casas').scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', abrirPeloEndereco);
+  abrirPeloEndereco();
+
+  /* Galerias: rolagem lateral com botões, setas e contador */
+  document.querySelectorAll('.galeria').forEach(function (galeria) {
+    var trilho = galeria.querySelector('.trilho');
+    var fotos = trilho.children;
+    var contador = document.createElement('span');
+    contador.className = 'contador';
+    contador.setAttribute('aria-live', 'polite');
+    var controles = galeria.querySelector('.galeria-controles');
+    controles.insertBefore(contador, controles.lastElementChild);
+
+    function atual() {
+      var largura = trilho.clientWidth || 1;
+      return Math.round(trilho.scrollLeft / largura);
+    }
+    var ant = galeria.querySelector('.ant'), prox = galeria.querySelector('.prox');
+    function mostrarContador() {
+      var i = atual();
+      contador.textContent = (i + 1) + ' de ' + fotos.length;
+      ant.disabled = i === 0;
+      prox.disabled = i === fotos.length - 1;
+    }
+    function irPara(n) {
+      var i = Math.max(0, Math.min(fotos.length - 1, n));
+      trilho.scrollTo({ left: i * trilho.clientWidth, behavior: reduzir.matches ? 'auto' : 'smooth' });
+    }
+    ant.addEventListener('click', function () { irPara(atual() - 1); });
+    prox.addEventListener('click', function () { irPara(atual() + 1); });
+    trilho.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); irPara(atual() + 1); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); irPara(atual() - 1); }
+    });
+    var espera;
+    trilho.addEventListener('scroll', function () {
+      clearTimeout(espera);
+      espera = setTimeout(mostrarContador, 80);
+    }, { passive: true });
+    mostrarContador();
+  });
+
+  /* Páginas do conceito: troca por esmaecimento, uma página some enquanto a outra aparece */
+  document.querySelectorAll('.paginas').forEach(function (bloco) {
+    var trilho = bloco.querySelector('.trilho');
+    var paginas = trilho.children;
+    var ant = bloco.querySelector('.ant'), prox = bloco.querySelector('.prox');
+    var atual = 0;
+    var pontos = document.createElement('div');
+    pontos.className = 'pontos';
+    Array.prototype.forEach.call(paginas, function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Página ' + (i + 1));
+      b.addEventListener('click', function () { irPara(i); });
+      pontos.appendChild(b);
+    });
+    bloco.appendChild(pontos);
+    function irPara(n) {
+      atual = Math.max(0, Math.min(paginas.length - 1, n));
+      Array.prototype.forEach.call(paginas, function (p, i) {
+        p.classList.toggle('ativa', i === atual);
+        p.setAttribute('aria-hidden', String(i !== atual));
+      });
+      ant.disabled = atual === 0;
+      prox.disabled = atual === paginas.length - 1;
+      Array.prototype.forEach.call(pontos.children, function (b, i) { b.setAttribute('aria-current', String(i === atual)); });
+    }
+    ant.addEventListener('click', function () { irPara(atual - 1); });
+    prox.addEventListener('click', function () { irPara(atual + 1); });
+    trilho.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); irPara(atual + 1); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); irPara(atual - 1); }
+    });
+    // Arrastar para o lado no celular
+    var inicioX = null;
+    trilho.addEventListener('touchstart', function (ev) { inicioX = ev.touches[0].clientX; }, { passive: true });
+    trilho.addEventListener('touchend', function (ev) {
+      if (inicioX === null) { return; }
+      var dx = ev.changedTouches[0].clientX - inicioX;
+      inicioX = null;
+      if (Math.abs(dx) > 40) { irPara(atual + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
+    irPara(0);
+  });
+
+  /* Foto que não carrega vira um aviso com a descrição dela */
+  document.querySelectorAll('.trilho img').forEach(function (img) {
+    function trocar() {
+      var aviso = document.createElement('div');
+      aviso.className = 'foto-falha';
+      aviso.textContent = img.alt;
+      img.replaceWith(aviso);
+    }
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) { trocar(); }
+    else { img.addEventListener('error', trocar, { once: true }); }
+  });
+}());
