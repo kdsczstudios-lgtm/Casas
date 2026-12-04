@@ -311,8 +311,8 @@
     var vh = window.innerHeight;
     grupos.forEach(function (g) {
       var r = g.p.getBoundingClientRect();
-      // começa quando o texto entra pela base da tela e termina quando o fim dele passa do meio
-      var progresso = (vh * 0.95 - r.top) / (r.height + vh * 0.35);
+      // começa quando o texto entra pela base da tela e fica todo aceso quando o fim dele já está à vista
+      var progresso = (vh * 0.95 - r.top) / (r.height + vh * 0.1);
       var n = Math.round(Math.max(0, Math.min(1, progresso)) * g.palavras.length);
       g.palavras.forEach(function (s, i) { s.classList.toggle('acesa', i < n); });
     });

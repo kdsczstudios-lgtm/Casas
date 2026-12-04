@@ -131,12 +131,13 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 /* Cada página é uma página dupla de revista: foto de um lado, texto do outro, alternando */
 .pagina {
   flex: 0 0 100%; scroll-snap-align: start; padding: 0 clamp(52px, 7vw, 112px);
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: center; text-align: left;
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; text-align: left;
 }
+.pagina:nth-child(even) { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } /* o texto fica sempre com a coluna mais larga */
 .pagina:nth-child(even) .pagina-foto { order: 2; }
 .pagina-foto { margin: 0; }
 .paginas .pagina-foto img { width: 100%; height: clamp(300px, calc(100vh - 400px), 620px); /* cabe com cabeçalho, pontos e convite */ object-fit: cover; background: var(--linha); }
-.pagina p { margin: 0; max-width: 30em; font-family: var(--titulo); font-weight: 500; font-size: clamp(19px, min(2.15vw, 3.3vh), 30px); line-height: 1.34; } /* telas baixas: texto menor para caber */
+.pagina p { margin: 0; max-width: 30em; font-family: var(--titulo); font-weight: 500; font-size: clamp(18px, min(1.75vw, 2.9vh), 26px); line-height: 1.4; } /* telas baixas: texto menor para caber */
 .grifo { text-decoration: underline; text-decoration-color: var(--lambri); text-decoration-thickness: 2px; text-underline-offset: .2em; text-decoration-skip-ink: auto; }
 .paginas .galeria-controles { display: block; margin: 0; }
 .pontos { display: flex; justify-content: center; gap: 4px; margin-top: clamp(12px, 1.6vw, 20px); }
@@ -273,8 +274,8 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 /* Comodidades */
 
 /* Rodapé */
-.rodape { background: var(--lambri); color: #c9d3cc; padding: 32px 0; font-size: 15px; }
-.rodape-grade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.rodape { background: var(--lambri); color: #c9d3cc; padding: 14px 0; font-size: 13px; }
+.rodape-grade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
 .rodape p { margin: 0; }
 .rodape a { color: var(--nevoa); }
 
@@ -283,7 +284,7 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
   .mosaico { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; height: auto; }
   .mosaico figure:first-child { grid-row: auto; grid-column: 1 / 3; }
   .mosaico img { aspect-ratio: 3 / 2; height: auto; }
-  .pagina { grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; align-content: start; }
+  .pagina, .pagina:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; align-content: start; }
   .pagina:nth-child(even) .pagina-foto { order: 0; }
   .paginas .pagina-foto img { height: auto; aspect-ratio: 4 / 3; }
   .galeria { position: static; }
