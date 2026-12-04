@@ -14,13 +14,32 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo" id="topo">
-    <a class="marca" href="index.html">Ybytu</a>
-    <nav id="menu" aria-label="Principal">
-      <ul>
-        <li><a href="index.html#conceito">Conceito</a></li>
-        <li><a href="casas.html" aria-current="page">Casas</a></li>
-      </ul>
-    </nav>
+    <div class="topo-barra">
+      <a class="marca" href="index.html">Ybytu</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+    <div class="menu-caixa" id="menu">
+      <div class="menu-dentro">
+        <nav class="menu-grade" aria-label="Principal">
+          <ul class="menu-principal">
+            <li><a href="index.html#conceito">Conceito</a></li>
+            <li><a href="casas.html" aria-current="page">As casas</a></li>
+          </ul>
+          <div class="menu-lateral">
+            <p>As casas</p>
+            <ul>
+              <li><a href="casas.html#toriba-country">Toriba Country</a></li>
+              <li><a href="casas.html#parque-bambui">Parque Bambuí</a></li>
+              <li><a href="casas.html#recanto-do-sabia">Recanto do Sabiá</a></li>
+            </ul>
+            <p>Legal</p>
+            <ul>
+              <li><a href="privacidade.html">Política de privacidade</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
   </header>
 
   <main id="conteudo" class="pagina-casas">

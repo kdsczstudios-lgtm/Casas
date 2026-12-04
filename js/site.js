@@ -12,12 +12,31 @@
     // Na página das casas não há capa: o cabeçalho entra logo ao abrir
     var rolou = !segunda || segunda.getBoundingClientRect().top <= window.innerHeight * 0.2;
     topo.classList.toggle('visivel', rolou);
+    if (!rolou) { abrirMenu(false); }
   }
   window.addEventListener('scroll', function () {
     if (!agendado) { agendado = true; window.requestAnimationFrame(atualizarTopo); }
   }, { passive: true });
   // Se alguém navegar pelo teclado até o menu, o cabeçalho aparece
   topo.addEventListener('focusin', function () { topo.classList.add('visivel'); });
+
+  /* Menu do cabeçalho: abre e fecha o painel */
+  var botaoMenu = topo.querySelector('.menu-botao');
+  function abrirMenu(abrir) {
+    topo.classList.toggle('aberto', abrir);
+    botaoMenu.setAttribute('aria-expanded', String(abrir));
+    botaoMenu.textContent = abrir ? 'Fechar' : 'Menu';
+  }
+  botaoMenu.addEventListener('click', function () { abrirMenu(!topo.classList.contains('aberto')); });
+  topo.querySelectorAll('.menu-grade a').forEach(function (a) {
+    a.addEventListener('click', function () { abrirMenu(false); });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && topo.classList.contains('aberto')) { abrirMenu(false); botaoMenu.focus(); }
+  });
+  document.addEventListener('click', function (ev) {
+    if (topo.classList.contains('aberto') && !topo.contains(ev.target)) { abrirMenu(false); }
+  });
 
   atualizarTopo();
 
