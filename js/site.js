@@ -179,6 +179,59 @@
     irPara(0);
   });
 
+  /* Houses: informações das casas escondidas até a pessoa escolher uma no índice;
+     enquanto isso, a vitrine reveza as fotos das casas a cada 4 segundos */
+  var vitrine = document.querySelector('.vitrine');
+  if (vitrine) {
+    var fotosVitrine = vitrine.querySelectorAll('.vitrine-foto');
+    var linksIndice = document.querySelectorAll('.indice a');
+    var propriedades = document.querySelectorAll('.propriedade');
+    var dica = document.querySelector('.indice-dica');
+    var fotoAtual = 0, relogio = null;
+    function girar() {
+      fotosVitrine[fotoAtual].classList.remove('ativa');
+      fotoAtual = (fotoAtual + 1) % fotosVitrine.length;
+      fotosVitrine[fotoAtual].classList.add('ativa');
+    }
+    function tocarVitrine(ligar) {
+      clearInterval(relogio);
+      relogio = (ligar && !reduzir.matches) ? setInterval(girar, 4000) : null;
+    }
+    function mostrarCasa(id, rolar) {
+      var achou = false;
+      Array.prototype.forEach.call(propriedades, function (p) {
+        var esta = p.id === id;
+        p.hidden = !esta;
+        achou = achou || esta;
+      });
+      Array.prototype.forEach.call(linksIndice, function (a) {
+        a.setAttribute('aria-expanded', String(a.getAttribute('href') === '#' + id));
+      });
+      vitrine.hidden = achou;
+      if (dica) { dica.hidden = achou; }
+      tocarVitrine(!achou);
+      if (achou && rolar) { document.getElementById(id).scrollIntoView({ behavior: reduzir.matches ? 'auto' : 'smooth' }); }
+      window.dispatchEvent(new Event('scroll')); // atualiza o texto que acende
+    }
+    Array.prototype.forEach.call(linksIndice, function (a) {
+      a.setAttribute('aria-controls', a.getAttribute('href').slice(1));
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var id = a.getAttribute('href').slice(1);
+        var aberta = a.getAttribute('aria-expanded') === 'true';
+        mostrarCasa(aberta ? '' : id, !aberta);
+        try { history.replaceState(null, '', aberta ? location.pathname : '#' + id); } catch (e) { /* sem histórico */ }
+      });
+    });
+    function pelaUrl() {
+      var id = location.hash.slice(1);
+      var valido = Array.prototype.some.call(propriedades, function (p) { return p.id === id; });
+      mostrarCasa(valido ? id : '', valido);
+    }
+    window.addEventListener('hashchange', pelaUrl);
+    pelaUrl();
+  }
+
   /* Texto que acende palavra por palavra conforme a rolagem (como no Skørd) */
   var textos = reduzir.matches ? [] : document.querySelectorAll('.pagina p, .prop-texto p:last-child, .painel-lead');
   var grupos = [];
