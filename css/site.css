@@ -182,6 +182,10 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
   transition: background .3s ease, transform .3s cubic-bezier(.2, .7, .2, 1);
 }
 .reservar:hover { background: #2a0a10; transform: translateY(-2px); }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.acoes .reservar { margin-top: 0; }
+.reservar-evento { color: var(--lambri); background: transparent; box-shadow: none; }
+.reservar-evento:hover { color: var(--nevoa); background: var(--lambri); }
 .pedido { width: min(460px, calc(100% - 32px)); padding: 0; border: 0; background: var(--papel); color: var(--texto); box-shadow: 0 30px 80px -20px rgba(20, 5, 8, .5); }
 .pedido::backdrop { background: rgba(30, 8, 12, .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .pedido[open] { animation: pedido-entra .35s cubic-bezier(.2, .7, .2, 1); }
@@ -189,11 +193,6 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .pedido-form { position: relative; padding: 32px 28px 24px; }
 .pedido h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.05; padding-right: 36px; margin-bottom: 18px; }
 .pedido-fechar { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; font: 28px/1 var(--titulo); color: var(--suave); background: none; border: 0; cursor: pointer; }
-.pedido-tipo { display: flex; gap: 0; margin: 0 0 18px; padding: 0; border: 1px solid var(--lambri); }
-.pedido-tipo label { flex: 1; position: relative; text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; font-weight: 500; color: var(--lambri); }
-.pedido-tipo input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.pedido-tipo label:has(input:checked) { background: var(--lambri); color: var(--nevoa); }
-.pedido-tipo label:has(input:focus-visible) { outline: 2px solid var(--lambri); outline-offset: 2px; }
 .campo { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 500; }
 .campo[hidden] { display: none; }
 .campo input { display: block; width: 100%; margin-top: 6px; min-height: 46px; padding: 10px 12px; font: 16px var(--corpo); color: var(--texto); background: #fff; border: 1px solid var(--linha); border-radius: 0; }

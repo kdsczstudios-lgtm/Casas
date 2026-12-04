@@ -239,9 +239,9 @@
     var form = document.getElementById('pedido-form');
     var campoEvento = form.querySelector('.campo-evento');
     var erro = form.querySelector('.pedido-erro');
-    var casaEscolhida = '', casaEm = '', capacidade = 0;
+    var casaEscolhida = '', casaEm = '', capacidade = 0, tipo = 'hospedagem';
     function atualizarTipo() {
-      var evento = form.tipo.value === 'evento';
+      var evento = tipo === 'evento';
       campoEvento.hidden = !evento;
       form.evento.required = evento;
       pedido.querySelector('#pedido-titulo').firstChild.textContent = evento ? 'Evento ' : 'Reservar ';
@@ -251,6 +251,7 @@
       b.addEventListener('click', function () {
         casaEscolhida = b.dataset.casa;
         casaEm = b.dataset.em;
+        tipo = b.dataset.tipo;
         capacidade = parseInt(b.dataset.capacidade || '0', 10);
         form.reset();
         erro.textContent = '';
@@ -258,14 +259,13 @@
         pedido.showModal();
       });
     });
-    form.querySelectorAll('input[name="tipo"]').forEach(function (r) { r.addEventListener('change', atualizarTipo); });
     pedido.querySelector('.pedido-fechar').addEventListener('click', function () { pedido.close(); });
     pedido.addEventListener('click', function (ev) { if (ev.target === pedido) { pedido.close(); } });
     var limpar = function (t) { return String(t).replace(/[\r\n\t]+/g, ' ').trim(); };
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var nome = limpar(form.nome.value), pessoas = parseInt(form.pessoas.value, 10), evento = limpar(form.evento.value);
-      var ehEvento = form.tipo.value === 'evento';
+      var ehEvento = tipo === 'evento';
       if (!nome) { erro.textContent = 'Escreva seu nome.'; form.nome.focus(); return; }
       if (!(pessoas >= 1 && pessoas <= 300)) { erro.textContent = 'Informe quantas pessoas, de 1 a 300.'; form.pessoas.focus(); return; }
       if (!ehEvento && capacidade && pessoas > capacidade) { erro.textContent = casaEscolhida.charAt(0).toUpperCase() + casaEscolhida.slice(1) + ' recebe até ' + capacidade + ' pessoas na hospedagem.'; form.pessoas.focus(); return; }

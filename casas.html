@@ -111,7 +111,10 @@
               <li>Jardins, trilhas e lagos</li>
             </ul>
             </details>
-            <button type="button" class="reservar" data-casa="a Casa do Bosque" data-em="na Casa do Bosque" data-capacidade="8">Reservar</button>
+            <div class="acoes">
+              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="a Casa do Bosque" data-em="na Casa do Bosque" data-capacidade="8">Reservar</button>
+              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="a Casa do Bosque" data-em="na Casa do Bosque" data-capacidade="8">Eventos</button>
+            </div>
           </div>
         </article>
 
@@ -146,7 +149,10 @@
               <li>Jardins, trilhas e lagos</li>
             </ul>
             </details>
-            <button type="button" class="reservar" data-casa="a Casa do Lago" data-em="na Casa do Lago" data-capacidade="6">Reservar</button>
+            <div class="acoes">
+              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="a Casa do Lago" data-em="na Casa do Lago" data-capacidade="6">Reservar</button>
+              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="a Casa do Lago" data-em="na Casa do Lago" data-capacidade="6">Eventos</button>
+            </div>
           </div>
         </article>
       </div>
@@ -162,7 +168,10 @@
           <div class="prop-texto">
             <p class="prop-para"><span>Para quem</span>Quem busca silêncio, privacidade e estadias longas; também grupos.</p>
             <p>Dias de montanha com liberdade para caminhar, ler, cozinhar e escolher quando sair. A vista espetacular é o grande diferencial.</p>
-            <button type="button" class="reservar" data-casa="o Recanto do Sabiá" data-em="no Recanto do Sabiá">Reservar</button>
+            <div class="acoes">
+              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="o Recanto do Sabiá" data-em="no Recanto do Sabiá">Reservar</button>
+              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="o Recanto do Sabiá" data-em="no Recanto do Sabiá">Eventos</button>
+            </div>
           </div>
         </div>
         <div class="mosaico">
@@ -182,7 +191,10 @@
             <div class="prop-texto">
               <p class="prop-para"><span>Para quem</span>Famílias extensas, grupos privados e encontros especiais.</p>
               <p>A casa inteira para reunir a família: café da manhã entregue, cavalgada agendada, jantar privativo opcional e concierge.</p>
-              <button type="button" class="reservar" data-casa="o Toriba Country" data-em="no Toriba Country">Reservar</button>
+              <div class="acoes">
+                <button type="button" class="reservar" data-tipo="hospedagem" data-casa="o Toriba Country" data-em="no Toriba Country">Reservar</button>
+                <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="o Toriba Country" data-em="no Toriba Country">Eventos</button>
+              </div>
             </div>
           </div>
           <figure class="prop-foto"><img src="media/toriba-country.webp" width="493" height="740" loading="lazy" alt="Casa de madeira do Toriba Country, com telhado em A, entre pinheiros e canteiros floridos"></figure>
@@ -194,11 +206,6 @@
       <form class="pedido-form" id="pedido-form" method="dialog" novalidate>
         <button class="pedido-fechar" type="button" aria-label="Fechar">×</button>
         <h2 id="pedido-titulo">Reservar <span class="pedido-casa"></span></h2>
-        <fieldset class="pedido-tipo">
-          <legend class="so-leitor">O que você quer</legend>
-          <label><input type="radio" name="tipo" value="hospedagem" checked> Hospedagem</label>
-          <label><input type="radio" name="tipo" value="evento"> Evento</label>
-        </fieldset>
         <label class="campo">Nome
           <input type="text" name="nome" autocomplete="name" maxlength="80" required>
         </label>
