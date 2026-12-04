@@ -232,8 +232,59 @@
     pelaUrl();
   }
 
+  /* Pop-up de reserva: monta a mensagem e abre o WhatsApp da hospedagem.
+     shortcut: sem servidor, nada é validado nem guardado do nosso lado; trocar por um formulário com back-end quando houver canal de reserva definido */
+  var pedido = document.getElementById('pedido');
+  if (pedido && typeof pedido.showModal === 'function') {
+    var form = document.getElementById('pedido-form');
+    var campoEvento = form.querySelector('.campo-evento');
+    var erro = form.querySelector('.pedido-erro');
+    var casaEscolhida = '', casaEm = '', capacidade = 0;
+    function atualizarTipo() {
+      var evento = form.tipo.value === 'evento';
+      campoEvento.hidden = !evento;
+      form.evento.required = evento;
+      pedido.querySelector('#pedido-titulo').firstChild.textContent = evento ? 'Evento ' : 'Reservar ';
+      pedido.querySelector('.pedido-casa').textContent = evento ? casaEm : casaEscolhida;
+    }
+    document.querySelectorAll('.reservar').forEach(function (b) {
+      b.addEventListener('click', function () {
+        casaEscolhida = b.dataset.casa;
+        casaEm = b.dataset.em;
+        capacidade = parseInt(b.dataset.capacidade || '0', 10);
+        form.reset();
+        erro.textContent = '';
+        atualizarTipo();
+        pedido.showModal();
+      });
+    });
+    form.querySelectorAll('input[name="tipo"]').forEach(function (r) { r.addEventListener('change', atualizarTipo); });
+    pedido.querySelector('.pedido-fechar').addEventListener('click', function () { pedido.close(); });
+    pedido.addEventListener('click', function (ev) { if (ev.target === pedido) { pedido.close(); } });
+    var limpar = function (t) { return String(t).replace(/[\r\n\t]+/g, ' ').trim(); };
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nome = limpar(form.nome.value), pessoas = parseInt(form.pessoas.value, 10), evento = limpar(form.evento.value);
+      var ehEvento = form.tipo.value === 'evento';
+      if (!nome) { erro.textContent = 'Escreva seu nome.'; form.nome.focus(); return; }
+      if (!(pessoas >= 1 && pessoas <= 300)) { erro.textContent = 'Informe quantas pessoas, de 1 a 300.'; form.pessoas.focus(); return; }
+      if (!ehEvento && capacidade && pessoas > capacidade) { erro.textContent = casaEscolhida.charAt(0).toUpperCase() + casaEscolhida.slice(1) + ' recebe até ' + capacidade + ' pessoas na hospedagem.'; form.pessoas.focus(); return; }
+      if (ehEvento && !evento) { erro.textContent = 'Conte qual é o evento.'; form.evento.focus(); return; }
+      var msg = (ehEvento ? 'Olá! Gostaria de fazer um evento ' + casaEm : 'Olá! Gostaria de reservar ' + casaEscolhida) + ' (Ybytu).\n' +
+        'Nome: ' + nome + '\nPessoas: ' + pessoas + (ehEvento ? '\nEvento: ' + evento : '');
+      var link = document.createElement('a');
+      link.href = 'https://wa.me/5512996558112?text=' + encodeURIComponent(msg);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      pedido.close();
+    });
+  }
+
   /* Texto que acende palavra por palavra conforme a rolagem (como no Skørd) */
-  var textos = reduzir.matches ? [] : document.querySelectorAll('.pagina p, .prop-texto p:last-child, .painel-lead');
+  var textos = reduzir.matches ? [] : document.querySelectorAll('.pagina p, .prop-texto p:not(.prop-para), .painel-lead');
   var grupos = [];
   Array.prototype.forEach.call(textos, function (p) {
     var nos = [], walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
