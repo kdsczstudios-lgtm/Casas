@@ -1,6 +1,6 @@
-# Ybytu — Slow Country House
+# Country Homes
 
-Site estático da Ybytu (Toriba Farm Living), em Campos do Jordão.
+Site estático da Country Homes (Toriba Farm Living), em Campos do Jordão.
 
 - `index.html`: capa com o vídeo da lareira e o conceito em três páginas
 - `casas.html`: Toriba Country, Casas do Parque Bambuí e Recanto do Sabiá

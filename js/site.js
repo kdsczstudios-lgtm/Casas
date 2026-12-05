@@ -270,7 +270,7 @@
       if (!(pessoas >= 1 && pessoas <= 300)) { erro.textContent = 'Informe quantas pessoas, de 1 a 300.'; form.pessoas.focus(); return; }
       if (!ehEvento && capacidade && pessoas > capacidade) { erro.textContent = casaEscolhida.charAt(0).toUpperCase() + casaEscolhida.slice(1) + ' recebe até ' + capacidade + ' pessoas na hospedagem.'; form.pessoas.focus(); return; }
       if (ehEvento && !evento) { erro.textContent = 'Conte qual é o evento.'; form.evento.focus(); return; }
-      var msg = (ehEvento ? 'Olá! Gostaria de fazer um evento ' + casaEm : 'Olá! Gostaria de reservar ' + casaEscolhida) + ' (Ybytu).\n' +
+      var msg = (ehEvento ? 'Olá! Gostaria de fazer um evento ' + casaEm : 'Olá! Gostaria de reservar ' + casaEscolhida) + ' (Country Homes).\n' +
         'Nome: ' + nome + '\nPessoas: ' + pessoas + (ehEvento ? '\nEvento: ' + evento : '');
       var link = document.createElement('a');
       link.href = 'https://wa.me/5512996558112?text=' + encodeURIComponent(msg);
