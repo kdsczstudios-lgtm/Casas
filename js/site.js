@@ -99,7 +99,6 @@
   /* Galerias: rolagem lateral com botões, setas e contador */
   document.querySelectorAll('.galeria').forEach(function (galeria) {
     var trilho = galeria.querySelector('.trilho');
-    var fotos = trilho.children;
     var contador = document.createElement('span');
     contador.className = 'contador';
     contador.setAttribute('aria-live', 'polite');
@@ -111,14 +110,16 @@
       return Math.round(trilho.scrollLeft / largura);
     }
     var ant = galeria.querySelector('.ant'), prox = galeria.querySelector('.prox');
+    // conta por tela de fotos (no Recanto aparecem várias fotos por vez)
+    function paginas() { return Math.max(1, Math.ceil(trilho.scrollWidth / (trilho.clientWidth || 1) - 0.05)); }
     function mostrarContador() {
-      var i = atual();
-      contador.textContent = (i + 1) + ' de ' + fotos.length;
+      var total = paginas(), i = Math.min(atual(), total - 1);
+      contador.textContent = (i + 1) + ' de ' + total;
       ant.disabled = i === 0;
-      prox.disabled = i === fotos.length - 1;
+      prox.disabled = i === total - 1;
     }
     function irPara(n) {
-      var i = Math.max(0, Math.min(fotos.length - 1, n));
+      var i = Math.max(0, Math.min(paginas() - 1, n));
       trilho.scrollTo({ left: i * trilho.clientWidth, behavior: reduzir.matches ? 'auto' : 'smooth' });
     }
     ant.addEventListener('click', function () { irPara(atual() - 1); });
