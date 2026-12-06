@@ -236,6 +236,40 @@
     pelaUrl();
   }
 
+  /* Trocador de fotos abaixo da foto principal */
+  document.querySelectorAll('.troca-fotos').forEach(function (bloco) {
+    var principal = bloco.querySelector('.foto-principal');
+    var minis = Array.prototype.slice.call(bloco.querySelectorAll('.mini'));
+    var conta = bloco.querySelector('.troca-conta');
+    var atual = 0, espera = null;
+    function mostrar(n) {
+      atual = (n + minis.length) % minis.length;
+      var b = minis[atual];
+      minis.forEach(function (m) { m.setAttribute('aria-current', String(m === b)); });
+      conta.textContent = (atual + 1) + ' de ' + minis.length;
+      b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduzir.matches ? 'auto' : 'smooth' });
+      clearTimeout(espera);
+      function aplicar() {
+        principal.src = b.dataset.src;
+        principal.width = +b.dataset.w;
+        principal.height = +b.dataset.h;
+        principal.alt = b.dataset.alt;
+        principal.classList.remove('trocando');
+      }
+      if (reduzir.matches) { aplicar(); return; }
+      principal.classList.add('trocando');
+      espera = setTimeout(aplicar, 250);
+    }
+    minis.forEach(function (m, i) { m.addEventListener('click', function () { mostrar(i); }); });
+    bloco.querySelector('.troca-ant').addEventListener('click', function () { mostrar(atual - 1); });
+    bloco.querySelector('.troca-prox').addEventListener('click', function () { mostrar(atual + 1); });
+    bloco.addEventListener('keydown', function (ev) {
+      if (ev.target.closest('.mini, .troca-barra') === null) { return; }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); mostrar(atual + 1); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); mostrar(atual - 1); }
+    });
+  });
+
   /* Pop-up de reserva: monta a mensagem e abre o WhatsApp da hospedagem.
      shortcut: sem servidor, nada é validado nem guardado do nosso lado; trocar por um formulário com back-end quando houver canal de reserva definido */
   var pedido = document.getElementById('pedido');
