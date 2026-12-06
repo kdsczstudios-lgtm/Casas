@@ -134,6 +134,9 @@
       espera = setTimeout(mostrarContador, 80);
     }, { passive: true });
     mostrarContador();
+    // dentro de um "Fotos" fechado o tamanho é zero: recalcula quando abrir
+    var caixa = galeria.closest('details');
+    if (caixa) { caixa.addEventListener('toggle', function () { if (caixa.open) { trilho.scrollLeft = 0; mostrarContador(); } }); }
   });
 
   /* Páginas do conceito: troca por esmaecimento, uma página some enquanto a outra aparece */
