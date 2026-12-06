@@ -47,8 +47,6 @@
     pausa.classList.toggle('pausado', pausado);
     pausa.setAttribute('aria-label', pausado ? 'Tocar vídeo' : 'Pausar vídeo');
   }
-  // quem pede menos movimento vê os vídeos parados
-  if (reduzir.matches) { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); }
   if (video && reduzir.matches) { video.removeAttribute('autoplay'); video.pause(); marcarPausa(true); }
   if (pausa) pausa.addEventListener('click', function () {
     if (video.paused) {
