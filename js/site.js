@@ -322,7 +322,7 @@
   }
 
   /* Texto que acende palavra por palavra conforme a rolagem (como no Skørd) */
-  var textos = reduzir.matches ? [] : document.querySelectorAll('.pagina p, .prop-texto p:not(.prop-para), .painel-lead');
+  var textos = reduzir.matches ? [] : document.querySelectorAll('.pagina p, .prop-texto > p:not(.prop-para), .painel-lead');
   var grupos = [];
   Array.prototype.forEach.call(textos, function (p) {
     var nos = [], walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
