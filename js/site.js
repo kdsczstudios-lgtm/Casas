@@ -414,8 +414,9 @@
       if (!(pessoas >= 1 && pessoas <= 300)) { erro.textContent = 'Informe quantas pessoas, de 1 a 300.'; form.pessoas.focus(); return; }
       if (!ehEvento && capacidade && pessoas > capacidade) { erro.textContent = casaEscolhida.charAt(0).toUpperCase() + casaEscolhida.slice(1) + ' recebe até ' + capacidade + ' pessoas na hospedagem.'; form.pessoas.focus(); return; }
       if (ehEvento && !evento) { erro.textContent = 'Conte qual é o evento.'; form.evento.focus(); return; }
-      var msg = (ehEvento ? 'Olá! Gostaria de fazer um evento ' + casaEm : 'Olá! Gostaria de reservar ' + casaEscolhida) + ' (Country Homes).\n' +
-        'Nome: ' + nome + '\nDatas: de ' + br(de) + ' a ' + br(ate) + '\nPessoas: ' + pessoas + (ehEvento ? '\nEvento: ' + evento : '');
+      var interesse = ehEvento ? 'fazer um evento (' + evento + ') ' + casaEm : 'ficar hospedado ' + casaEm;
+      var msg = 'Olá, tudo bem? Meu nome é ' + nome + ', tenho interesse em ' + interesse + ' no período de ' + br(de) + ' a ' + br(ate) +
+        ', para ' + pessoas + (pessoas === 1 ? ' pessoa' : ' pessoas') + '. Teria disponibilidade?';
       var link = document.createElement('a');
       link.href = 'https://wa.me/5512988264939?text=' + encodeURIComponent(msg);
       link.target = '_blank';
