@@ -201,9 +201,30 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .pedido-fechar { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; font: 28px/1 var(--titulo); color: var(--suave); background: none; border: 0; cursor: pointer; }
 .campo { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 500; }
 .campo[hidden] { display: none; }
-.campo-datas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; margin: 0; padding: 0; border: 0; }
+.campo-datas { margin: 0 0 14px; padding: 0; border: 0; }
 .campo-datas legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 500; }
-.campo-datas .campo { font-weight: 400; color: var(--suave); }
+/* Calendário do pop-up: atalhos em cima, um mês, feriados marcados */
+.cal { border: 1px solid var(--linha); background: #fff; padding: 10px 12px 8px; }
+.cal-atalhos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.cal-atalhos button { min-height: 32px; padding: 3px 10px; font: 13px var(--corpo); color: var(--texto); background: var(--papel); border: 1px solid var(--linha); border-radius: 999px; cursor: pointer; }
+.cal-atalhos button:hover { border-color: var(--lambri); }
+.cal-atalhos button[aria-pressed="true"] { border-color: var(--lambri); color: var(--lambri); font-weight: 500; }
+.cal-nav { display: flex; align-items: center; justify-content: space-between; }
+.cal-nav button { width: 36px; height: 36px; font: 26px/1 var(--titulo); color: var(--lambri); background: none; border: 0; cursor: pointer; }
+.cal-nav button:disabled { opacity: .25; cursor: default; }
+.cal-mes { font: italic 500 20px var(--titulo); }
+.cal-sem, .cal-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-sem { font-size: 11px; color: var(--suave); text-align: center; margin: 2px 0; }
+.cal-dia { position: relative; height: 34px; padding: 0; font: 500 16px/1 var(--titulo); color: var(--texto); background: none; border: 0; cursor: pointer; }
+.cal-dia:disabled { color: #b8bdb7; cursor: default; }
+.cal-dia.feriado { color: var(--lambri); font-weight: 600; }
+.cal-dia.feriado::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #c0392b; }
+.cal-dia.meio { background: #ecdcde; }
+.cal-dia.ini, .cal-dia.fim { background: var(--lambri); color: var(--nevoa); border-radius: 4px; }
+.cal-dia.ini.feriado::after, .cal-dia.fim.feriado::after { background: #f6c27a; }
+.cal-resumo { margin: 6px 0 0; font-size: 13px; color: var(--suave); min-height: 1.4em; }
+.cal-legenda { margin: 2px 0 0; font-size: 12px; color: var(--suave); }
+.cal-legenda i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #c0392b; vertical-align: 1px; margin-right: 3px; }
 .campo input { display: block; width: 100%; margin-top: 6px; min-height: 46px; padding: 10px 12px; font: 16px var(--corpo); color: var(--texto); background: #fff; border: 1px solid var(--linha); border-radius: 0; }
 .campo input:focus-visible { outline: 2px solid var(--lambri); outline-offset: 0; border-color: var(--lambri); }
 .pedido-erro { min-height: 1.4em; margin: 0 0 6px; font-size: 14px; color: #a3172b; }

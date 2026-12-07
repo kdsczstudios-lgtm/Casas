@@ -409,12 +409,20 @@
         </label>
         <fieldset class="campo-datas">
           <legend>Datas</legend>
-          <label class="campo">De
-            <input type="date" name="de" required>
-          </label>
-          <label class="campo">a
-            <input type="date" name="ate" required>
-          </label>
+          <input type="hidden" name="de">
+          <input type="hidden" name="ate">
+          <div class="cal">
+            <div class="cal-atalhos" role="group" aria-label="Atalhos de datas"></div>
+            <div class="cal-nav">
+              <button type="button" class="cal-ant" aria-label="Mês anterior">‹</button>
+              <span class="cal-mes" aria-live="polite"></span>
+              <button type="button" class="cal-prox" aria-label="Próximo mês">›</button>
+            </div>
+            <div class="cal-sem" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+            <div class="cal-dias"></div>
+            <p class="cal-resumo" aria-live="polite"></p>
+            <p class="cal-legenda"><i></i> feriado nacional</p>
+          </div>
         </fieldset>
         <label class="campo">Pessoas
           <input type="number" name="pessoas" inputmode="numeric" min="1" max="300" required>
@@ -439,6 +447,7 @@
     </div>
   </footer>
 
+  <script src="js/feriados.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>

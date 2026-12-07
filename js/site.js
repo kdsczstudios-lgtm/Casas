@@ -270,6 +270,69 @@
     });
   });
 
+  /* Calendário do pop-up (opção D): atalhos, um mês e feriados nacionais marcados */
+  function criarCalendario(form) {
+    var F = window.Feriados;
+    var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    var raiz = form.querySelector('.cal'), dias = raiz.querySelector('.cal-dias'), atalhos = raiz.querySelector('.cal-atalhos');
+    var ini = null, fim = null, base, atalho = '';
+    function hoje() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+    function mais(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+    function br(d) { return d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3); }
+    function sabado(k) { var h = hoje(); return mais(h, ((6 - h.getDay() + 7) % 7) + 7 * k); }
+    function marcar(a, b, nomeAtalho) {
+      ini = a; fim = b; atalho = nomeAtalho || '';
+      form.de.value = ini ? F.iso(ini) : '';
+      form.ate.value = fim ? F.iso(fim) : '';
+      if (ini) { base = new Date(ini.getFullYear(), ini.getMonth(), 1); }
+      desenhar();
+    }
+    function montarAtalhos() {
+      var ops = [['Este fim de semana', sabado(0), mais(sabado(0), 2)], ['Próximo fim de semana', sabado(1), mais(sabado(1), 2)]];
+      F.proximos(hoje(), 3).forEach(function (b) { ops.push([b.nome + ' (' + br(b.ini) + ')', b.ini, b.fim]); });
+      atalhos.innerHTML = '';
+      ops.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = o[0];
+        b.addEventListener('click', function () { marcar(o[1], o[2], o[0]); });
+        atalhos.appendChild(b);
+      });
+    }
+    function desenhar() {
+      var h = hoje(), ano = base.getFullYear(), mes = base.getMonth();
+      raiz.querySelector('.cal-mes').textContent = MESES[mes] + ' ' + ano;
+      raiz.querySelector('.cal-ant').disabled = base <= new Date(h.getFullYear(), h.getMonth(), 1);
+      dias.innerHTML = '';
+      for (var v = new Date(ano, mes, 1).getDay(); v > 0; v--) { dias.appendChild(document.createElement('span')); }
+      var total = new Date(ano, mes + 1, 0).getDate();
+      for (var n = 1; n <= total; n++) {
+        var d = new Date(ano, mes, n), b = document.createElement('button'), feriado = F.nome(d);
+        b.type = 'button'; b.className = 'cal-dia'; b.textContent = n; b.disabled = d < h;
+        b.setAttribute('aria-label', n + ' de ' + MESES[mes] + (feriado ? ', feriado: ' + feriado : ''));
+        if (feriado) { b.classList.add('feriado'); b.title = feriado; }
+        if (ini && +d === +ini) { b.classList.add('ini'); }
+        if (fim && +d === +fim) { b.classList.add('fim'); }
+        if (ini && fim && d > ini && d < fim) { b.classList.add('meio'); }
+        if ((ini && +d === +ini) || (fim && +d === +fim)) { b.setAttribute('aria-pressed', 'true'); }
+        b.addEventListener('click', escolher.bind(null, d));
+        dias.appendChild(b);
+      }
+      atalhos.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === atalho)); });
+      raiz.querySelector('.cal-resumo').textContent = !ini ? 'Toque na chegada e depois na saída, ou use um atalho.'
+        : !fim ? 'Chegada ' + br(ini) + '. Agora toque na saída.'
+        : 'De ' + br(ini) + ' a ' + br(fim) + ', ' + Math.round((fim - ini) / 864e5) + ' noites.';
+    }
+    function escolher(d) {
+      if (!ini || fim || d <= ini) { marcar(d, null); } else { marcar(ini, d); }
+    }
+    raiz.querySelector('.cal-ant').addEventListener('click', function () { base = new Date(base.getFullYear(), base.getMonth() - 1, 1); desenhar(); });
+    raiz.querySelector('.cal-prox').addEventListener('click', function () { base = new Date(base.getFullYear(), base.getMonth() + 1, 1); desenhar(); });
+    return {
+      limpar: function () { var h = hoje(); base = new Date(h.getFullYear(), h.getMonth(), 1); montarAtalhos(); marcar(null, null); base = new Date(h.getFullYear(), h.getMonth(), 1); desenhar(); },
+      hojeIso: function () { return F.iso(hoje()); }
+    };
+  }
+
   /* Pop-up de reserva: monta a mensagem e abre o WhatsApp da hospedagem.
      shortcut: sem servidor, nada é validado nem guardado do nosso lado; trocar por um formulário com back-end quando houver canal de reserva definido */
   var pedido = document.getElementById('pedido');
@@ -278,6 +341,7 @@
     var campoEvento = form.querySelector('.campo-evento');
     var erro = form.querySelector('.pedido-erro');
     var casaEscolhida = '', casaEm = '', capacidade = 0, tipo = 'hospedagem';
+    var calendario = criarCalendario(form);
     function atualizarTipo() {
       var evento = tipo === 'evento';
       campoEvento.hidden = !evento;
@@ -294,14 +358,12 @@
         tipo = b.dataset.tipo;
         capacidade = parseInt(b.dataset.capacidade || '0', 10);
         form.reset();
-        var hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-        form.de.min = hoje; form.ate.min = hoje;
+        calendario.limpar();
         erro.textContent = '';
         atualizarTipo();
         pedido.showModal();
       });
     });
-    form.de.addEventListener('change', function () { form.ate.min = form.de.value || form.de.min; });
     pedido.querySelector('.pedido-fechar').addEventListener('click', function () { pedido.close(); });
     pedido.addEventListener('click', function (ev) { if (ev.target === pedido) { pedido.close(); } });
     var limpar = function (t) { return String(t).replace(/[\r\n\t]+/g, ' ').trim(); };
@@ -312,9 +374,8 @@
       var de = form.de.value, ate = form.ate.value;
       var br = function (d) { return d.split('-').reverse().join('/'); };
       if (!nome) { erro.textContent = 'Escreva seu nome.'; form.nome.focus(); return; }
-      if (!de || !ate) { erro.textContent = 'Escolha as datas de chegada e de saída.'; (de ? form.ate : form.de).focus(); return; }
-      if (de < form.de.min) { erro.textContent = 'A data de chegada já passou.'; form.de.focus(); return; }
-      if (ate < de) { erro.textContent = 'A data final vem antes da inicial.'; form.ate.focus(); return; }
+      if (!de || !ate) { erro.textContent = de ? 'Escolha a data de saída no calendário.' : 'Escolha as datas no calendário.'; return; }
+      if (de < calendario.hojeIso() || ate <= de) { erro.textContent = 'Confira as datas: a chegada não pode ter passado e a saída vem depois dela.'; return; }
       if (!(pessoas >= 1 && pessoas <= 300)) { erro.textContent = 'Informe quantas pessoas, de 1 a 300.'; form.pessoas.focus(); return; }
       if (!ehEvento && capacidade && pessoas > capacidade) { erro.textContent = casaEscolhida.charAt(0).toUpperCase() + casaEscolhida.slice(1) + ' recebe até ' + capacidade + ' pessoas na hospedagem.'; form.pessoas.focus(); return; }
       if (ehEvento && !evento) { erro.textContent = 'Conte qual é o evento.'; form.evento.focus(); return; }
