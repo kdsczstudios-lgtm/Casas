@@ -287,13 +287,23 @@
       if (ini) { base = new Date(ini.getFullYear(), ini.getMonth(), 1); }
       desenhar();
     }
-    function montarAtalhos() {
-      var ops = [['Este fim de semana', sabado(0), mais(sabado(0), 2)], ['Próximo fim de semana', sabado(1), mais(sabado(1), 2)]];
-      F.proximos(hoje(), 3).forEach(function (b) { ops.push([b.nome + ' (' + br(b.ini) + ')', b.ini, b.fim, true]); });
+    // Fins de semana contam a partir de hoje; os feriados acompanham o mês aberto no calendário.
+    function montarAtalhos(ano, mes) {
+      var ops = [['Este fim', sabado(0), mais(sabado(0), 2), false, 'Este fim de semana'],
+                 ['Próximo fim', sabado(1), mais(sabado(1), 2), false, 'Próximo fim de semana']];
+      var h = hoje(), vistos = {}, lista = F.doAno(ano);
+      Object.keys(lista).sort().forEach(function (k) {
+        var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+        if (d.getMonth() !== mes || d < h) { return; }
+        var b = F.bloco(d), chave = F.iso(b.ini);
+        if (vistos[chave]) { return; }
+        vistos[chave] = true;
+        ops.push([b.nome + ' · ' + d.getDate(), b.ini, b.fim, true, b.nome + ', ' + br(d)]);
+      });
       atalhos.innerHTML = '';
       ops.forEach(function (o) {
         var b = document.createElement('button');
-        b.type = 'button'; b.textContent = o[0];
+        b.type = 'button'; b.textContent = o[0]; b.setAttribute('aria-label', o[4]);
         if (o[3]) { b.className = 'fer'; }
         b.addEventListener('click', function () { marcar(o[1], o[2], o[0]); });
         atalhos.appendChild(b);
@@ -318,6 +328,7 @@
         b.addEventListener('click', escolher.bind(null, d));
         dias.appendChild(b);
       }
+      montarAtalhos(ano, mes);
       atalhos.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === atalho)); });
       raiz.querySelector('.cal-resumo').textContent = !ini ? 'Toque na chegada e depois na saída, ou use um atalho.'
         : !fim ? 'Chegada ' + br(ini) + '. Agora toque na saída.'
@@ -329,7 +340,7 @@
     raiz.querySelector('.cal-ant').addEventListener('click', function () { base = new Date(base.getFullYear(), base.getMonth() - 1, 1); desenhar(); });
     raiz.querySelector('.cal-prox').addEventListener('click', function () { base = new Date(base.getFullYear(), base.getMonth() + 1, 1); desenhar(); });
     return {
-      limpar: function () { var h = hoje(); base = new Date(h.getFullYear(), h.getMonth(), 1); montarAtalhos(); marcar(null, null); base = new Date(h.getFullYear(), h.getMonth(), 1); desenhar(); },
+      limpar: function () { var h = hoje(); base = new Date(h.getFullYear(), h.getMonth(), 1); marcar(null, null); base = new Date(h.getFullYear(), h.getMonth(), 1); desenhar(); },
       hojeIso: function () { return F.iso(hoje()); }
     };
   }

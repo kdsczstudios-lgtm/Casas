@@ -241,7 +241,7 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .cal { border: 1px solid var(--linha); background: #fff; padding: 8px 10px 6px; }
 .cal-atalhos { display: flex; gap: 6px; overflow-x: auto; margin: 0 -10px 4px; padding: 0 10px 4px; scrollbar-width: none; }
 .cal-atalhos::-webkit-scrollbar { display: none; }
-.cal-atalhos button { flex: none; min-height: 30px; padding: 2px 11px; font: 12.5px var(--corpo); white-space: nowrap; color: var(--texto); background: var(--nevoa); border: 1px solid transparent; border-radius: 999px; cursor: pointer; }
+.cal-atalhos button { flex: none; min-height: 28px; padding: 2px 9px; font: 12px var(--corpo); white-space: nowrap; color: var(--texto); background: var(--nevoa); border: 1px solid transparent; border-radius: 999px; cursor: pointer; }
 .cal-atalhos button.fer { background: #f3e3e1; color: #8a2a20; }
 .cal-atalhos button:hover, .cal-atalhos button[aria-pressed="true"] { border-color: var(--lambri); }
 .cal-atalhos button[aria-pressed="true"] { font-weight: 500; }
