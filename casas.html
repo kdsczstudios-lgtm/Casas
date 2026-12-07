@@ -160,8 +160,8 @@
               </div>
             </details>
             <div class="acoes">
-              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="a Casa do Bosque" data-em="na Casa do Bosque" data-capacidade="8">Reservar</button>
-              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="a Casa do Bosque" data-em="na Casa do Bosque" data-capacidade="8">Eventos</button>
+              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="a Casa do Bosque" data-foto="media/bosque-02-fachada.webp" data-nome="Casa do Bosque" data-sub="até 8 pessoas · não aceita pets" data-em="na Casa do Bosque" data-capacidade="8">Reservar</button>
+              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="a Casa do Bosque" data-foto="media/bosque-02-fachada.webp" data-nome="Casa do Bosque" data-sub="até 8 pessoas · não aceita pets" data-em="na Casa do Bosque" data-capacidade="8">Eventos</button>
             </div>
           </div>
         </article>
@@ -245,8 +245,8 @@
               </div>
             </details>
             <div class="acoes">
-              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="a Casa do Lago" data-em="na Casa do Lago" data-capacidade="6">Reservar</button>
-              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="a Casa do Lago" data-em="na Casa do Lago" data-capacidade="6">Eventos</button>
+              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="a Casa do Lago" data-foto="media/lago-02-fachada.webp" data-nome="Casa do Lago" data-sub="até 6 pessoas · pet friendly" data-em="na Casa do Lago" data-capacidade="6">Reservar</button>
+              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="a Casa do Lago" data-foto="media/lago-02-fachada.webp" data-nome="Casa do Lago" data-sub="até 6 pessoas · pet friendly" data-em="na Casa do Lago" data-capacidade="6">Eventos</button>
             </div>
           </div>
         </article>
@@ -342,8 +342,8 @@
               </div>
             </details>
             <div class="acoes">
-              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="o Recanto do Sabiá" data-em="no Recanto do Sabiá">Reservar</button>
-              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="o Recanto do Sabiá" data-em="no Recanto do Sabiá">Eventos</button>
+              <button type="button" class="reservar" data-tipo="hospedagem" data-casa="o Recanto do Sabiá" data-foto="media/sabia-02-casa-entre-araucarias.webp" data-nome="Recanto do Sabiá" data-sub="refúgio de montanha" data-em="no Recanto do Sabiá">Reservar</button>
+              <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="o Recanto do Sabiá" data-foto="media/sabia-02-casa-entre-araucarias.webp" data-nome="Recanto do Sabiá" data-sub="refúgio de montanha" data-em="no Recanto do Sabiá">Eventos</button>
             </div>
           </div>
         </article>
@@ -386,8 +386,8 @@
                 </div>
               </details>
               <div class="acoes">
-                <button type="button" class="reservar" data-tipo="hospedagem" data-casa="o Toriba Country" data-em="no Toriba Country">Reservar</button>
-                <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="o Toriba Country" data-em="no Toriba Country">Eventos</button>
+                <button type="button" class="reservar" data-tipo="hospedagem" data-casa="o Toriba Country" data-foto="media/toriba-country.webp" data-nome="Toriba Country" data-sub="não aceita pets" data-em="no Toriba Country">Reservar</button>
+                <button type="button" class="reservar reservar-evento" data-tipo="evento" data-casa="o Toriba Country" data-foto="media/toriba-country.webp" data-nome="Toriba Country" data-sub="não aceita pets" data-em="no Toriba Country">Eventos</button>
               </div>
             </div>
           </div>
@@ -397,9 +397,13 @@
     </section>
 
     <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+      <div class="pedido-cartao">
+      <div class="pedido-foto" aria-hidden="true"><img src="" alt=""></div>
       <form class="pedido-form" id="pedido-form" method="dialog" novalidate>
         <button class="pedido-fechar" type="button" aria-label="Fechar">×</button>
-        <h2 id="pedido-titulo">Reservar <span class="pedido-casa"></span></h2>
+        <p class="pedido-tipo-txt">Reservar</p>
+        <h2 id="pedido-titulo"><span class="pedido-casa"></span></h2>
+        <p class="pedido-sub"></p>
         <label class="campo">Nome
           <input type="text" name="nome" autocomplete="name" maxlength="80" required>
         </label>
@@ -412,16 +416,17 @@
             <input type="date" name="ate" required>
           </label>
         </fieldset>
-        <label class="campo">Número de pessoas
+        <label class="campo">Pessoas
           <input type="number" name="pessoas" inputmode="numeric" min="1" max="300" required>
         </label>
         <label class="campo campo-evento" hidden>Evento destinado
           <input type="text" name="evento" maxlength="80" placeholder="Ex.: aniversário, casamento, encontro de empresa">
         </label>
         <p class="pedido-erro" role="alert"></p>
-        <button class="pedido-enviar" type="submit">Enviar pedido pelo WhatsApp</button>
+        <button class="pedido-enviar" type="submit">Enviar pelo WhatsApp</button>
         <p class="pedido-nota">Abre o WhatsApp com a mensagem pronta. Nada fica guardado no site.</p>
       </form>
+      </div>
     </dialog>
 
   </main>

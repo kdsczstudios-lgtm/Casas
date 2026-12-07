@@ -282,13 +282,15 @@
       var evento = tipo === 'evento';
       campoEvento.hidden = !evento;
       form.evento.required = evento;
-      pedido.querySelector('#pedido-titulo').firstChild.textContent = evento ? 'Evento ' : 'Reservar ';
-      pedido.querySelector('.pedido-casa').textContent = evento ? casaEm : casaEscolhida;
+      pedido.querySelector('.pedido-tipo-txt').textContent = evento ? 'Evento' : 'Reservar';
     }
     document.querySelectorAll('.reservar').forEach(function (b) {
       b.addEventListener('click', function () {
         casaEscolhida = b.dataset.casa;
         casaEm = b.dataset.em;
+        pedido.querySelector('.pedido-casa').textContent = b.dataset.nome;
+        pedido.querySelector('.pedido-sub').textContent = b.dataset.sub;
+        pedido.querySelector('.pedido-foto img').src = b.dataset.foto;
         tipo = b.dataset.tipo;
         capacidade = parseInt(b.dataset.capacidade || '0', 10);
         form.reset();
