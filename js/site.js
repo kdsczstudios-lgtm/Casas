@@ -417,7 +417,7 @@
       var msg = (ehEvento ? 'Olá! Gostaria de fazer um evento ' + casaEm : 'Olá! Gostaria de reservar ' + casaEscolhida) + ' (Country Homes).\n' +
         'Nome: ' + nome + '\nDatas: de ' + br(de) + ' a ' + br(ate) + '\nPessoas: ' + pessoas + (ehEvento ? '\nEvento: ' + evento : '');
       var link = document.createElement('a');
-      link.href = 'https://wa.me/5512996558112?text=' + encodeURIComponent(msg);
+      link.href = 'https://wa.me/5512988264939?text=' + encodeURIComponent(msg);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       document.body.appendChild(link);
