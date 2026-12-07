@@ -270,7 +270,7 @@
     });
   });
 
-  /* Calendário do pop-up (opção D): atalhos, um mês e feriados nacionais marcados */
+  /* Calendário do pop-up (opção E, compacto): atalhos, um mês e feriados nacionais marcados */
   function criarCalendario(form) {
     var F = window.Feriados;
     var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -289,11 +289,12 @@
     }
     function montarAtalhos() {
       var ops = [['Este fim de semana', sabado(0), mais(sabado(0), 2)], ['Próximo fim de semana', sabado(1), mais(sabado(1), 2)]];
-      F.proximos(hoje(), 3).forEach(function (b) { ops.push([b.nome + ' (' + br(b.ini) + ')', b.ini, b.fim]); });
+      F.proximos(hoje(), 3).forEach(function (b) { ops.push([b.nome + ' (' + br(b.ini) + ')', b.ini, b.fim, true]); });
       atalhos.innerHTML = '';
       ops.forEach(function (o) {
         var b = document.createElement('button');
         b.type = 'button'; b.textContent = o[0];
+        if (o[3]) { b.className = 'fer'; }
         b.addEventListener('click', function () { marcar(o[1], o[2], o[0]); });
         atalhos.appendChild(b);
       });
