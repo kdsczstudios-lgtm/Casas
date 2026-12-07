@@ -322,7 +322,7 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .troca-fotos { min-width: 0; }
 .foto-principal { transition: opacity .35s ease; }
 .foto-principal.trocando { opacity: 0; }
-.troca-fotos .painel-foto img { aspect-ratio: 4 / 3; object-fit: cover; }
+.troca-fotos .painel-foto img, .painel-foto.foto-unica img { aspect-ratio: 4 / 3; object-fit: cover; }
 .troca-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
 .troca-barra button { width: 44px; height: 44px; padding: 0; font: 400 30px/1 var(--titulo); color: var(--lambri); background: none; border: 1px solid var(--linha); cursor: pointer; transition: border-color .2s ease; }
 .troca-barra button:hover { border-color: var(--lambri); }
@@ -452,3 +452,4 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
   .menu-grade { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .menu-principal a { font-size: 40px; }
 }
+.foto-unica img { object-position: 50% 40%; }
