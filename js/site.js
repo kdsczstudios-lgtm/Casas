@@ -347,7 +347,10 @@
       var evento = tipo === 'evento';
       campoEvento.hidden = !evento;
       form.evento.required = evento;
-      pedido.querySelector('.pedido-tipo-txt').textContent = evento ? 'Evento' : 'Reservar';
+      pedido.querySelector('.pedido-tipo-txt').textContent = evento ? 'Pedido de evento' : 'Reserva de hospedagem';
+      pedido.querySelector('.pedido-evento-nota').hidden = !evento;
+      pedido.querySelector('.pedido-enviar').textContent = evento ? 'Pedir orçamento pelo WhatsApp' : 'Enviar pelo WhatsApp';
+      pedido.classList.toggle('modo-evento', evento);
     }
     // Vídeo da casa no cartão; a foto fica por baixo e aparece se o vídeo falhar ou com movimento reduzido.
     var cartaoVideo = pedido.querySelector('.pedido-foto video');
