@@ -6,6 +6,7 @@ COLOUR and TYPE: mata de araucária à noite (verde-escuro), névoa da serra (cl
 LAYOUT: capa sem cabeçalho; seções em faixas de largura total, texto alinhado à esquerda, conteúdo até 1180px.
 */
 :root {
+  --ouro: #ffd08a;
   color-scheme: light;
   --mata: #17261f;       /* verde da mata à noite: cabeçalho, faixas escuras */
   --mata-2: #22362c;
@@ -84,7 +85,7 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
   background: linear-gradient(to bottom, rgba(15,9,4,.62) 0%, rgba(15,9,4,0) 32%, rgba(15,9,4,0) 66%, rgba(15,9,4,.55) 100%);
 }
 .hero-titulo { position: absolute; z-index: 1; top: 31%; left: 0; right: 0; text-align: center; padding: 0 20px; }
-.hero h1 { font-weight: 500; line-height: .9; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+.hero h1 { font-weight: 500; line-height: .9; color: var(--ouro); text-shadow: 0 2px 30px rgba(0,0,0,.45); }
 .hero h1 .nome { display: block; font-size: clamp(64px, 11vw, 170px); letter-spacing: -.02em; text-wrap: balance; }
 .hero h1 .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Logo em peças sobre a capa (posições do Editor do logo: centro x/y e largura em % da capa) */
@@ -106,13 +107,16 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .hero-titulo p { margin: 16px 0 0; font-size: clamp(15px, 1.4vw, 18px); font-stretch: 125%; letter-spacing: .04em; }
 .hero-botao {
   position: absolute; z-index: 1; left: 50%; top: 74%; transform: translateX(-50%);
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 26px;
-  font-size: 14px; font-weight: 500; font-stretch: 125%; letter-spacing: .03em; color: #fff; text-decoration: none;
-  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 8px rgba(0, 0, 0, .4);
-  transition: background .2s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 48px; padding: 10px 30px;
+  font: italic 500 21px/1 var(--titulo); letter-spacing: .02em; color: var(--ouro); text-decoration: none;
+  background: rgba(20, 10, 6, .28); border: 1px solid rgba(255, 208, 138, .7); border-radius: 0;
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); text-shadow: 0 1px 10px rgba(0, 0, 0, .5);
+  transition: background .3s ease, color .3s ease;
 }
-.hero-botao:hover { background: rgba(255, 255, 255, .26); }
+/* traços finos de cada lado, como os filetes do logo */
+.hero-botao::before, .hero-botao::after { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .8; transition: width .3s ease; }
+.hero-botao:hover { color: #2a1a08; background: var(--ouro); text-shadow: none; }
+.hero-botao:hover::before, .hero-botao:hover::after { width: 26px; }
 .hero-rodape {
   position: absolute; z-index: 1; right: max(4vw, 14px); bottom: 16px;
   display: flex; align-items: center; gap: 10px;
