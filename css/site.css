@@ -53,7 +53,7 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
   transition: --arco .65s cubic-bezier(1, .01, .25, 1), opacity .3s ease-out, transform .65s cubic-bezier(1, .01, .25, 1); /* desenhado no editor do arco */
 }
 .topo-barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 7px max(5vw, 12px) 7px max(5vw, 20px); }
-.marca { font-family: var(--titulo); font-style: italic; font-weight: 500; font-size: 30px; line-height: 1.4; color: inherit; text-decoration: none; }
+.marca { display: inline-flex; align-items: center; gap: 10px; font-family: var(--titulo); font-style: italic; font-weight: 500; font-size: 30px; line-height: 1.4; color: inherit; text-decoration: none; }
 .menu-botao {
   min-height: 44px; padding: 0 10px; background: none; border: 0; cursor: pointer; color: var(--nevoa);
   font: 500 14px var(--corpo); font-stretch: 125%; letter-spacing: .06em;
@@ -87,6 +87,7 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .hero h1 { font-weight: 500; line-height: .9; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
 .hero h1 .nome { display: block; font-size: clamp(64px, 11vw, 170px); letter-spacing: -.02em; text-wrap: balance; }
 .hero h1 .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero h1 .logo { width: clamp(220px, 34vw, 440px); height: auto; margin: 0 auto; filter: drop-shadow(0 2px 18px rgba(0,0,0,.45)); }
 .hero h1 .tipo { display: block; margin-top: .45em; font-size: clamp(26px, 3.2vw, 44px); letter-spacing: 0; }
 .hero-titulo p { margin: 16px 0 0; font-size: clamp(15px, 1.4vw, 18px); font-stretch: 125%; letter-spacing: .04em; }
 .hero-botao {
@@ -362,6 +363,7 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .rodape { background: var(--lambri); color: #c9d3cc; padding: 14px 0; font-size: 13px; }
 .rodape-grade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
 .rodape p { margin: 0; }
+.rodape-marca img { margin-right: 7px; vertical-align: -2px; }
 .rodape a { color: var(--nevoa); }
 
 @media (max-width: 860px) {
