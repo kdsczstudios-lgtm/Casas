@@ -348,6 +348,25 @@
       form.evento.required = evento;
       pedido.querySelector('.pedido-tipo-txt').textContent = evento ? 'Evento' : 'Reservar';
     }
+    // Vídeo da casa no cartão; a foto fica por baixo e aparece se o vídeo falhar ou com movimento reduzido.
+    var cartaoVideo = pedido.querySelector('.pedido-foto video');
+    function pararVideo() {
+      cartaoVideo.pause();
+      cartaoVideo.hidden = true;
+      cartaoVideo.removeAttribute('src');
+      cartaoVideo.load();
+    }
+    function mostrarVideo(src, foto) {
+      pararVideo();
+      if (!src || reduzir.matches) { return; }
+      cartaoVideo.poster = foto;
+      cartaoVideo.src = src;
+      cartaoVideo.hidden = false;
+      var p = cartaoVideo.play();
+      if (p && p.catch) { p.catch(function () {}); }
+    }
+    cartaoVideo.addEventListener('error', function () { cartaoVideo.hidden = true; });
+    pedido.addEventListener('close', function () { if (!pedido.open) { pararVideo(); } });
     document.querySelectorAll('.reservar').forEach(function (b) {
       b.addEventListener('click', function () {
         casaEscolhida = b.dataset.casa;
@@ -355,6 +374,7 @@
         pedido.querySelector('.pedido-casa').textContent = b.dataset.nome;
         pedido.querySelector('.pedido-sub').textContent = b.dataset.sub;
         pedido.querySelector('.pedido-foto img').src = b.dataset.foto;
+        mostrarVideo(b.dataset.video, b.dataset.foto);
         tipo = b.dataset.tipo;
         capacidade = parseInt(b.dataset.capacidade || '0', 10);
         form.reset();

@@ -192,7 +192,8 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 @keyframes pedido-entra { from { opacity: 0; transform: translateY(12px); } }
 .pedido-cartao { display: grid; grid-template-columns: 42% minmax(0, 1fr); }
 .pedido-foto { position: relative; min-height: 100%; background: var(--nevoa); }
-.pedido-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pedido-foto img, .pedido-foto video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pedido-foto video[hidden] { display: none; }
 .pedido-form { position: relative; padding: 30px 24px 22px; }
 .pedido-tipo-txt { margin: 0; font-size: 12px; font-stretch: 125%; letter-spacing: .08em; color: var(--suave); }
 .pedido-sub { margin: 4px 0 16px; font-size: 13px; color: var(--suave); }
