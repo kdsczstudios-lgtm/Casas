@@ -453,3 +453,8 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
   .menu-principal a { font-size: 40px; }
 }
 .foto-unica img { object-position: 50% 40%; }
+.painel-sem-foto { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+/* Casa sem foto: cartão do pop-up só com o formulário */
+.pedido.sem-foto { width: min(480px, calc(100% - 24px)); }
+.pedido.sem-foto .pedido-cartao { grid-template-columns: minmax(0, 1fr); }
+.pedido.sem-foto .pedido-foto { display: none; }

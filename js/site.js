@@ -388,7 +388,8 @@
         casaEm = b.dataset.em;
         pedido.querySelector('.pedido-casa').textContent = b.dataset.nome;
         pedido.querySelector('.pedido-sub').textContent = b.dataset.sub;
-        pedido.querySelector('.pedido-foto img').src = b.dataset.foto;
+        pedido.classList.toggle('sem-foto', !b.dataset.foto);
+        pedido.querySelector('.pedido-foto img').src = b.dataset.foto || '';
         mostrarVideo(b.dataset.video, b.dataset.foto);
         tipo = b.dataset.tipo;
         capacidade = parseInt(b.dataset.capacidade || '0', 10);
