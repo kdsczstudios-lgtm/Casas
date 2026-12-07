@@ -292,11 +292,14 @@
         tipo = b.dataset.tipo;
         capacidade = parseInt(b.dataset.capacidade || '0', 10);
         form.reset();
+        var hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        form.de.min = hoje; form.ate.min = hoje;
         erro.textContent = '';
         atualizarTipo();
         pedido.showModal();
       });
     });
+    form.de.addEventListener('change', function () { form.ate.min = form.de.value || form.de.min; });
     pedido.querySelector('.pedido-fechar').addEventListener('click', function () { pedido.close(); });
     pedido.addEventListener('click', function (ev) { if (ev.target === pedido) { pedido.close(); } });
     var limpar = function (t) { return String(t).replace(/[\r\n\t]+/g, ' ').trim(); };
@@ -304,12 +307,17 @@
       ev.preventDefault();
       var nome = limpar(form.nome.value), pessoas = parseInt(form.pessoas.value, 10), evento = limpar(form.evento.value);
       var ehEvento = tipo === 'evento';
+      var de = form.de.value, ate = form.ate.value;
+      var br = function (d) { return d.split('-').reverse().join('/'); };
       if (!nome) { erro.textContent = 'Escreva seu nome.'; form.nome.focus(); return; }
+      if (!de || !ate) { erro.textContent = 'Escolha as datas de chegada e de saída.'; (de ? form.ate : form.de).focus(); return; }
+      if (de < form.de.min) { erro.textContent = 'A data de chegada já passou.'; form.de.focus(); return; }
+      if (ate < de) { erro.textContent = 'A data final vem antes da inicial.'; form.ate.focus(); return; }
       if (!(pessoas >= 1 && pessoas <= 300)) { erro.textContent = 'Informe quantas pessoas, de 1 a 300.'; form.pessoas.focus(); return; }
       if (!ehEvento && capacidade && pessoas > capacidade) { erro.textContent = casaEscolhida.charAt(0).toUpperCase() + casaEscolhida.slice(1) + ' recebe até ' + capacidade + ' pessoas na hospedagem.'; form.pessoas.focus(); return; }
       if (ehEvento && !evento) { erro.textContent = 'Conte qual é o evento.'; form.evento.focus(); return; }
       var msg = (ehEvento ? 'Olá! Gostaria de fazer um evento ' + casaEm : 'Olá! Gostaria de reservar ' + casaEscolhida) + ' (Country Homes).\n' +
-        'Nome: ' + nome + '\nPessoas: ' + pessoas + (ehEvento ? '\nEvento: ' + evento : '');
+        'Nome: ' + nome + '\nDatas: de ' + br(de) + ' a ' + br(ate) + '\nPessoas: ' + pessoas + (ehEvento ? '\nEvento: ' + evento : '');
       var link = document.createElement('a');
       link.href = 'https://wa.me/5512996558112?text=' + encodeURIComponent(msg);
       link.target = '_blank';

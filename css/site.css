@@ -195,6 +195,9 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .pedido-fechar { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; font: 28px/1 var(--titulo); color: var(--suave); background: none; border: 0; cursor: pointer; }
 .campo { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 500; }
 .campo[hidden] { display: none; }
+.campo-datas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; margin: 0; padding: 0; border: 0; }
+.campo-datas legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 500; }
+.campo-datas .campo { font-weight: 400; color: var(--suave); }
 .campo input { display: block; width: 100%; margin-top: 6px; min-height: 46px; padding: 10px 12px; font: 16px var(--corpo); color: var(--texto); background: #fff; border: 1px solid var(--linha); border-radius: 0; }
 .campo input:focus-visible { outline: 2px solid var(--lambri); outline-offset: 0; border-color: var(--lambri); }
 .pedido-erro { min-height: 1.4em; margin: 0 0 6px; font-size: 14px; color: #a3172b; }
