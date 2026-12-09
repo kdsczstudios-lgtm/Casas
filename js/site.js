@@ -483,3 +483,16 @@
     else { img.addEventListener('error', trocar, { once: true }); }
   });
 }());
+
+/* Vídeos de ambiente (página Benefícios): tocam só quando aparecem na tela; com movimento reduzido fica a foto */
+(function () {
+  'use strict';
+  var videos = document.querySelectorAll('video.ambiente');
+  if (!videos.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { return; }
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) { p.catch(function () {}); } } else { e.target.pause(); }
+    });
+  }, { threshold: 0.25 });
+  videos.forEach(function (v) { obs.observe(v); });
+}());
