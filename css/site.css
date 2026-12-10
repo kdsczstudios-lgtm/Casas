@@ -528,3 +528,8 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .convite-claro:hover, .convite-claro:focus-visible { background: var(--lambri); color: var(--nevoa); }
 .convites { margin-top: clamp(14px, 2vh, 24px); }
 .convites .convite { margin-top: 0; min-width: 210px; }
+
+/* Fechamento de Benefícios sobre a foto do lago entre pinheiros */
+.ben-final { color: #fff; background: linear-gradient(rgba(12, 16, 13, .6), rgba(12, 16, 13, .6)), url("../media/natureza-lago-entre-pinheiros.webp") center 60% / cover no-repeat; }
+.ben-final h2 { color: var(--ouro); }
+.ben-final p { color: rgba(255, 255, 255, .88); }
