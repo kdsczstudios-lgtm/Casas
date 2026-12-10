@@ -506,3 +506,8 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .ch-h { transform-box: view-box; transform-origin: 110px 80px; animation: chH 9s ease-in-out 1 both; }
 .ch-text { transform-box: fill-box; animation: chText 9s ease-out 1 both; }
 @media (prefers-reduced-motion: reduce) { .ch-all, .ch-key, .ch-shaft, .ch-mount, .ch-bar, .ch-h, .ch-text, .ch-sub { animation-duration: 1ms; animation-delay: 0s; } }
+
+/* Fundo preto na capa enquanto o logo se forma; some quando o nome aparece (o logo leva 9 s, o nome surge por volta de 6,5 s) */
+.hero-preto { position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; animation: hero-preto 9s linear .3s both; }
+@keyframes hero-preto { 0%, 70% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-preto { display: none; } }
