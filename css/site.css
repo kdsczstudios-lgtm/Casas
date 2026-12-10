@@ -543,3 +543,4 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .ben-pontos button::before { content: ""; display: block; width: 7px; height: 7px; margin: auto; border-radius: 50%; background: rgba(255, 255, 255, .55); box-shadow: 0 0 4px rgba(0, 0, 0, .4); }
 .ben-pontos button[aria-current="true"]::before { background: #fff; transform: scale(1.3); }
 @media (prefers-reduced-motion: reduce) { .ben-slides img { transition: none; } }
+.ben-detalhe img.foco-alto { object-position: 50% 15%; }
