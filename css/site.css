@@ -552,6 +552,5 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .voltar-reserva[hidden] { display: none; }
 body.com-voltar { padding-bottom: 76px; }
 
-/* "Benefícios" nas casas: destacado com tracejado vinho */
-.ambientes.ambientes-destaque { margin-top: 14px; padding: 0 16px; border: 1.5px dashed var(--lambri); border-radius: 6px; }
-.ambientes.ambientes-destaque summary { color: var(--lambri); }
+/* "Benefícios" nas casas: só a palavra grifada com tracejado vinho */
+.grifo { color: var(--lambri); text-decoration: underline dashed var(--lambri) 1.5px; text-underline-offset: 5px; }
