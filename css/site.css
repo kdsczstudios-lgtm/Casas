@@ -515,3 +515,9 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .hero-botao { animation: botao-fim 5.6s linear both; }
 @keyframes botao-fim { 0%, 86% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { .hero-botao { animation: none; } }
+
+/* Nome da marca como no logo: Marcellus, com C e H dourados */
+.marca, .rodape-marca { font-family: "Marcellus", serif; font-style: normal; letter-spacing: .04em; }
+.rodape-marca { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; }
+.rodape-marca img { margin: 0; }
+.ch-ouro { color: #A9823F; }
