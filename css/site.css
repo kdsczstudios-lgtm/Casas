@@ -521,3 +521,10 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .rodape-marca { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; }
 .rodape-marca img { margin: 0; }
 .ch-ouro { color: #A9823F; }
+
+/* Dois convites lado a lado na página inicial */
+.convites { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.convite-claro { background: transparent; color: var(--lambri); box-shadow: none; }
+.convite-claro:hover, .convite-claro:focus-visible { background: var(--lambri); color: var(--nevoa); }
+.convites { margin-top: clamp(14px, 2vh, 24px); }
+.convites .convite { margin-top: 0; min-width: 210px; }
