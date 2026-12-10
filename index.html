@@ -7,8 +7,10 @@
   <meta name="description" content="Duas casas para famílias dentro do Parque Bambuí, em Campos do Jordão: a Casa do Bosque, para até 8 pessoas, e a Casa do Lago, para até 6.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
-  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@500&family=Marcellus&display=swap">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -16,7 +18,7 @@
 
   <header class="topo" id="topo">
     <div class="topo-barra">
-      <a class="marca" href="#inicio"><img src="media/marca.png" alt="" width="55" height="28">Country Homes</a>
+      <a class="marca" href="#inicio"><img src="media/simbolo.svg" alt="" width="76" height="25">Country Homes</a>
       <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
     <div class="menu-caixa" id="menu">
@@ -48,14 +50,19 @@
     <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="media/lareira-poster.jpg" aria-hidden="true">
       <source src="media/lareira.mp4" type="video/mp4">
     </video>
-    <div class="logo-pecas" aria-hidden="true">
-      <img class="logo-peca lp-montanhas" src="media/logo-montanhas.webp" alt="" width="693" height="143">
-      <img class="logo-peca lp-folhas-esq" src="media/logo-folhas-esq.webp" alt="" width="184" height="192">
-      <img class="logo-peca lp-casa" src="media/logo-casa.webp" alt="" width="537" height="258">
-      <img class="logo-peca lp-folhas-dir" src="media/logo-folhas-dir.webp" alt="" width="185" height="192">
-    </div>
     <div class="hero-titulo">
-      <h1 id="titulo-hero"><span class="nome">Country Homes</span></h1>
+      <h1 id="titulo-hero"><span class="ch-logo-anim"><svg class="ch-all ch-svg" role="img" aria-label="Country Homes — Sua casa na Mantiqueira" viewBox="0 0 770 160">
+<g class="ch-key" fill="none" stroke="#A9823F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M77.6 56.9 A36 36 0 1 0 77.6 103.1"></path>
+<path class="ch-shaft" d="M82 80 L268 80"></path>
+<path class="ch-mount" d="M206 80 L222 99 L232 89 L248 113 L268 80"></path>
+<g class="ch-h"><path d="M104 69 L104 91 M116 69 L116 91" vector-effect="non-scaling-stroke"></path>
+<path class="ch-bar" d="M104 80 L116 80" vector-effect="non-scaling-stroke"></path></g>
+</g>
+<text data-ch="t1" class="ch-text" x="94" y="116" fill="var(--ch-texto)" font-family="Marcellus, serif" font-size="100">ountry</text>
+<text data-ch="t2" class="ch-text" x="502" y="116" fill="var(--ch-texto)" font-family="Marcellus, serif" font-size="100">omes</text>
+<text data-ch="sub" class="ch-sub" y="178" text-anchor="middle" fill="var(--ch-texto)" font-family="Inter, sans-serif" font-weight="500" font-size="14" letter-spacing="6">SUA CASA NA MANTIQUEIRA</text>
+</svg></span></h1>
     </div>
     <a class="hero-botao" href="#conceito">Conhecer</a>
     <div class="hero-rodape">
@@ -105,7 +112,7 @@
 
   <footer class="rodape">
     <div class="largura rodape-grade">
-      <p class="rodape-marca"><img src="media/marca.png" alt="" width="31" height="16">Country Homes</p>
+      <p class="rodape-marca"><img src="media/simbolo.svg" alt="" width="46" height="15">Country Homes</p>
       <p>Alto do Lajeado, Campos do Jordão (SP)</p>
       <p><a href="privacidade.html">Política de privacidade</a></p>
     </div>

@@ -496,3 +496,27 @@
   }, { threshold: 0.25 });
   videos.forEach(function (v) { obs.observe(v); });
 }());
+
+/* Logo animado da capa: encaixa o H e o "omes" na largura real da fonte e então inicia a animação */
+(function () {
+  'use strict';
+  function iniciar(box) {
+    var s = box.querySelector('svg'), t1 = box.querySelector('[data-ch=t1]'), t2 = box.querySelector('[data-ch=t2]'), sub = box.querySelector('[data-ch=sub]');
+    var e1 = 94 + t1.getComputedTextLength();
+    t2.setAttribute('x', e1 + 103);
+    var fim = e1 + 103 + t2.getComputedTextLength(), pad = 20, vbw = fim - 14 + 2 * pad, cx = (14 + fim) / 2;
+    s.setAttribute('viewBox', (14 - pad) + ' -50 ' + vbw + ' 230');
+    sub.setAttribute('x', cx);
+    var esc = s.getBoundingClientRect().width / vbw;
+    s.style.setProperty('--kx', (cx - 141) + 'px');
+    s.style.setProperty('--hx', (e1 + 60 - 110) + 'px');
+    s.style.setProperty('--mx', (cx - 237) + 'px');
+    s.style.setProperty('--sw0', (2.4 * esc) + 'px');
+    s.style.setProperty('--sw1', (4 * esc) + 'px');
+    if (s.getAnimations) { s.getAnimations({ subtree: true }).forEach(function (a) { a.currentTime = 0; a.play(); }); }
+    box.classList.add('pronto');
+  }
+  var caixas = document.querySelectorAll('.ch-logo-anim');
+  if (!caixas.length) { return; }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { caixas.forEach(iniciar); });
+}());
