@@ -544,3 +544,10 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 .ben-pontos button[aria-current="true"]::before { background: #fff; transform: scale(1.3); }
 @media (prefers-reduced-motion: reduce) { .ben-slides img { transition: none; } }
 .ben-detalhe img.foco-alto { object-position: 50% 15%; }
+
+/* Botão flutuante para voltar ao pedido da casa (benefícios aberto a partir de uma casa) */
+.voltar-reserva { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border: 1px solid var(--ouro); border-radius: 999px; background: var(--lambri); color: var(--ouro); font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .28); white-space: nowrap; }
+.voltar-reserva::before { content: "←"; font-style: normal; }
+.voltar-reserva:hover, .voltar-reserva:focus-visible { background: #561a24; }
+.voltar-reserva[hidden] { display: none; }
+body.com-voltar { padding-bottom: 76px; }

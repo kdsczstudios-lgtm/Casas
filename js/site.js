@@ -537,3 +537,25 @@
     iniciar();
   });
 }());
+
+/* Ida e volta entre a casa e a página de benefícios: o link leva ?voltar=<casa> e o botão traz de volta ao pedido dela */
+(function () {
+  var casas = ['casa-do-bosque', 'casa-do-lago', 'recanto-do-sabia', 'casa-country'];
+  var busca = new URLSearchParams(window.location.search);
+  var voltar = busca.get('voltar');
+  var botao = document.getElementById('voltar-reserva');
+  if (botao && casas.indexOf(voltar) !== -1) {
+    botao.href = 'casas.html?reservar=' + voltar + '#' + voltar;
+    botao.hidden = false;
+    document.body.classList.add('com-voltar');
+  }
+  var reservar = busca.get('reservar');
+  var alvo = casas.indexOf(reservar) !== -1 && document.getElementById(reservar);
+  if (!alvo) { return; }
+  var aba = document.querySelector('[role="tab"][aria-controls="' + reservar + '"]');
+  if (aba) { aba.click(); }
+  alvo.scrollIntoView();
+  var b = alvo.querySelector('.reservar');
+  if (b) { b.click(); }
+  history.replaceState(null, '', window.location.pathname + '#' + reservar);
+}());
