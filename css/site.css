@@ -413,7 +413,6 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 @keyframes acender-video { from { opacity: 0; } }
 .hero-video { animation: acender-video 1.2s ease-out both; }
 .hero h1 .tipo { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .65s both; }
-.hero-botao { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .8s both; }
 .hero-rodape { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .95s both; }
 .casas-capa h1 { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .1s both; }
 .casas-intro { animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .2s both; }
@@ -497,17 +496,22 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 @keyframes chBar { 0%, 23% { opacity: 0 } 26%, 100% { opacity: 1 } }
 @keyframes chH { 0%, 46% { transform: translate(0, 0) scale(1, 1); stroke-width: var(--sw0) } 64%, 100% { transform: translate(var(--hx), 0) scale(4.5, 3.27); stroke-width: var(--sw1) } }
 @keyframes chText { 0%, 58% { opacity: 0; transform: translateX(-12px) } 72%, 100% { opacity: 1; transform: translateX(0) } }
-.ch-all { animation: chAll 9s linear 1 both; }
-.ch-key { transform-box: view-box; transform-origin: 0 80px; animation: chKey 9s ease-in-out 1 both; }
-.ch-shaft { stroke-dasharray: 186 400; animation: chShaft 9s ease-in-out 1 both; }
-.ch-mount { transform-box: view-box; transform-origin: 237px 96.5px; animation: chMount 9s ease-in-out 1 both; }
-.ch-sub { animation: chSub 9s ease-out 1 both; }
-.ch-bar { animation: chBar 9s linear 1 both; }
-.ch-h { transform-box: view-box; transform-origin: 110px 80px; animation: chH 9s ease-in-out 1 both; }
-.ch-text { transform-box: fill-box; animation: chText 9s ease-out 1 both; }
+.ch-all { animation: chAll 5s linear 1 both; }
+.ch-key { transform-box: view-box; transform-origin: 0 80px; animation: chKey 5s ease-in-out 1 both; }
+.ch-shaft { stroke-dasharray: 186 400; animation: chShaft 5s ease-in-out 1 both; }
+.ch-mount { transform-box: view-box; transform-origin: 237px 96.5px; animation: chMount 5s ease-in-out 1 both; }
+.ch-sub { animation: chSub 5s ease-out 1 both; }
+.ch-bar { animation: chBar 5s linear 1 both; }
+.ch-h { transform-box: view-box; transform-origin: 110px 80px; animation: chH 5s ease-in-out 1 both; }
+.ch-text { transform-box: fill-box; animation: chText 5s ease-out 1 both; }
 @media (prefers-reduced-motion: reduce) { .ch-all, .ch-key, .ch-shaft, .ch-mount, .ch-bar, .ch-h, .ch-text, .ch-sub { animation-duration: 1ms; animation-delay: 0s; } }
 
-/* Fundo preto na capa enquanto o logo se forma; some quando o nome aparece (o logo leva 9 s, o nome surge por volta de 6,5 s) */
-.hero-preto { position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; animation: hero-preto 9s linear .3s both; }
+/* Fundo preto na capa enquanto o logo se forma; some quando o nome aparece (o logo leva 5 s, o nome surge por volta de 3,6 s) */
+.hero-preto { position: absolute; inset: 0; z-index: 1; background: #000; pointer-events: none; animation: hero-preto 5s linear .3s both; }
 @keyframes hero-preto { 0%, 70% { opacity: 1; } 84%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-preto { display: none; } }
+
+/* Botão Conhecer só aparece quando a animação do logo termina */
+.hero-botao { animation: botao-fim 5.6s linear both; }
+@keyframes botao-fim { 0%, 86% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { .hero-botao { animation: none; } }
