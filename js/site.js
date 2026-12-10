@@ -520,3 +520,20 @@
   if (!caixas.length) { return; }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { caixas.forEach(iniciar); });
 }());
+
+/* Slides da página Benefícios: troca a cada 4 s; os pontos escolhem a foto; sem troca automática com movimento reduzido */
+(function () {
+  'use strict';
+  document.querySelectorAll('.ben-slides').forEach(function (box) {
+    var fotos = box.querySelectorAll('img'), pontos = box.querySelectorAll('.ben-pontos button'), i = 0, timer = null;
+    function ir(n) {
+      fotos[i].classList.remove('ativa'); pontos[i].removeAttribute('aria-current');
+      i = (n + fotos.length) % fotos.length;
+      fotos[i].loading = 'eager';
+      fotos[i].classList.add('ativa'); pontos[i].setAttribute('aria-current', 'true');
+    }
+    function iniciar() { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { timer = setInterval(function () { ir(i + 1); }, 4000); } }
+    pontos.forEach(function (p, n) { p.addEventListener('click', function () { clearInterval(timer); ir(n); iniciar(); }); });
+    iniciar();
+  });
+}());
