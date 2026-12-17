@@ -448,13 +448,19 @@ h3 { font-family: var(--corpo); font-style: normal; font-size: 17px; font-weight
 /* Página Benefícios */
 .ben-capa { position: relative; display: flex; align-items: flex-end; min-height: min(86svh, 760px); padding: calc(var(--altura-topo) + 40px) 0 clamp(40px, 6vw, 80px); color: #fff; overflow: hidden; background: #1c2621; }
 .ben-capa-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ben-capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 16, 13, .78) 0%, rgba(12, 16, 13, .25) 55%, rgba(12, 16, 13, .35) 100%); }
+.ben-capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 16, 13, .86) 0%, rgba(12, 16, 13, .5) 60%, rgba(12, 16, 13, .35) 100%); }
 .ben-capa-texto { position: relative; z-index: 1; width: 100%; }
 .ben-capa h1 { font-size: clamp(54px, 8vw, 112px); line-height: .92; color: var(--ouro); animation: surgir .4s cubic-bezier(.5, 0, .88, .77) .1s both; }
 .ben-intro { max-width: 44ch; margin: 16px 0 26px; font-size: clamp(16px, 1.6vw, 19px); }
-.ben-indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ben-indice a { display: inline-block; padding: 7px 14px; font-size: 13px; color: #fff; text-decoration: none; border: 1px solid rgba(255, 208, 138, .55); background: rgba(12, 16, 13, .25); transition: background .3s ease, color .3s ease; }
-.ben-indice a:hover, .ben-indice a:focus-visible { color: #2a1a08; background: var(--ouro); }
+.ben-indice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); max-width: 860px; margin: 0; padding: 0; list-style: none; counter-reset: ben; border-bottom: 1px solid rgba(255, 208, 138, .35); }
+.ben-indice li { counter-increment: ben; border-top: 1px solid rgba(255, 208, 138, .35); }
+.ben-indice a { display: flex; align-items: baseline; gap: 14px; padding: 14px 4px; color: #fff; text-decoration: none; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(19px, 2vw, 23px); line-height: 1.2; transition: color .3s ease, padding .3s ease; }
+.ben-indice a::before { content: counter(ben, decimal-leading-zero); flex: none; font-family: Inter, sans-serif; font-style: normal; font-size: 11px; letter-spacing: .14em; color: var(--ouro); }
+.ben-indice a::after { content: "→"; margin-left: auto; font-style: normal; color: var(--ouro); opacity: .6; transition: transform .3s ease, opacity .3s ease; }
+.ben-indice a:hover, .ben-indice a:focus-visible { color: var(--ouro); padding-left: 10px; }
+.ben-indice a:hover::after, .ben-indice a:focus-visible::after { opacity: 1; transform: translateX(4px); }
+@media (max-width: 640px) { .ben-indice { grid-template-columns: minmax(0, 1fr); } .ben-indice a { padding: 12px 2px; } }
+@media (prefers-reduced-motion: reduce) { .ben-indice a, .ben-indice a::after { transition: none; } }
 .beneficio { padding: clamp(56px, 8vw, 112px) 0; scroll-margin-top: var(--altura-topo); }
 .beneficio:nth-of-type(odd) { background: var(--nevoa); }
 .ben-grade { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
