@@ -567,3 +567,17 @@ body.com-voltar { padding-bottom: 76px; }
 
 /* Benefícios sem fotos (cozinheira, arrumadeira, churrasqueiro, babá): só o texto, centrado */
 .ben-grade.ben-sem-foto { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+
+/* Homes: barra "Conheça também" no fim da casa aberta */
+.outras-casas { padding: clamp(40px, 6vw, 72px) 0; background: var(--nevoa); border-top: 1px solid rgba(61, 15, 23, .12); }
+.outras-casas[hidden], .outras-casas li[hidden] { display: none; }
+.outras-casas h2 { margin: 0 0 18px; font-family: Inter, sans-serif; font-style: normal; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--lambri); }
+.outras-casas ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(169, 130, 63, .45); }
+.outras-casas li { border-top: 1px solid rgba(169, 130, 63, .45); }
+.outras-casas a { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 18px 40px 18px 0; color: inherit; text-decoration: none; }
+.outras-casas a::after { content: "→"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); color: #A9823F; transition: transform .3s ease; }
+.outras-casas .oc-nome { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; color: var(--lambri); }
+.outras-casas .oc-sub { font-size: 14px; opacity: .75; }
+.outras-casas a:hover::after, .outras-casas a:focus-visible::after { transform: translate(6px, -50%); }
+@media (max-width: 640px) { .outras-casas ul { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .outras-casas a::after { transition: none; } }

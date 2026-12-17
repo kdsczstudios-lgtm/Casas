@@ -212,6 +212,13 @@
         a.setAttribute('aria-expanded', String(a.getAttribute('href') === '#' + id));
       });
       vitrine.hidden = achou;
+      var outras = document.querySelector('.outras-casas');
+      if (outras) {
+        outras.hidden = !achou;
+        Array.prototype.forEach.call(outras.querySelectorAll('li'), function (li) {
+          li.hidden = li.querySelector('a').getAttribute('href') === '#' + id;
+        });
+      }
       if (dica) { dica.hidden = achou; }
       tocarVitrine(!achou);
       if (achou && rolar) { document.getElementById(id).scrollIntoView({ behavior: reduzir.matches ? 'auto' : 'smooth' }); }
