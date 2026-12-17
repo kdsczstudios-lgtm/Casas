@@ -558,3 +558,6 @@ body.com-voltar { padding-bottom: 76px; }
 /* Instagram no rodapé */
 .rodape-insta { display: inline-flex; align-items: center; gap: 6px; }
 .rodape-insta svg { flex: none; }
+
+/* Benefícios sem fotos (cozinheira, arrumadeira, churrasqueiro, babá): só o texto, centrado */
+.ben-grade.ben-sem-foto { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
