@@ -382,7 +382,8 @@
       pararVideo();
       if (!src || reduzir.matches) { return; }
       cartaoVideo.poster = foto;
-      cartaoVideo.src = src;
+      // WebM (menor) quando o navegador toca; senão o MP4 de reserva
+      cartaoVideo.src = cartaoVideo.canPlayType('video/webm; codecs="vp9"') ? src.replace(/\.mp4$/, '.webm') : src;
       cartaoVideo.hidden = false;
       var p = cartaoVideo.play();
       if (p && p.catch) { p.catch(function () {}); }
