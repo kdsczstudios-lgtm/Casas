@@ -268,6 +268,26 @@
       espera = setTimeout(aplicar, 250);
     }
     minis.forEach(function (m, i) { m.addEventListener('click', function () { mostrar(i); }); });
+    // Foto em tela cheia: um clique amplia, outro clique (ou Esc) volta
+    var moldura = principal.closest('.painel-foto');
+    principal.tabIndex = 0;
+    principal.setAttribute('role', 'button');
+    principal.setAttribute('aria-label', 'Ampliar foto');
+    function ampliar(sim) {
+      moldura.classList.toggle('ampliada', sim);
+      document.documentElement.classList.toggle('sem-rolagem', sim);
+      principal.setAttribute('aria-label', sim ? 'Fechar foto ampliada' : 'Ampliar foto');
+    }
+    principal.addEventListener('click', function () { ampliar(!moldura.classList.contains('ampliada')); });
+    principal.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ampliar(!moldura.classList.contains('ampliada')); }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (!moldura.classList.contains('ampliada')) { return; }
+      if (ev.key === 'Escape') { ampliar(false); principal.focus(); }
+      if (ev.key === 'ArrowRight') { mostrar(atual + 1); }
+      if (ev.key === 'ArrowLeft') { mostrar(atual - 1); }
+    });
     bloco.querySelector('.troca-ant').addEventListener('click', function () { mostrar(atual - 1); });
     bloco.querySelector('.troca-prox').addEventListener('click', function () { mostrar(atual + 1); });
     bloco.addEventListener('keydown', function (ev) {
@@ -548,7 +568,7 @@
 
 /* Ida e volta entre a casa e a página de benefícios: o link leva ?voltar=<casa> e o botão traz de volta ao pedido dela */
 (function () {
-  var casas = ['casa-do-bosque', 'casa-do-lago', 'recanto-do-sabia', 'casa-country'];
+  var casas = ['casa-do-bosque', 'casa-do-lago', 'recanto-do-sabia'];
   var busca = new URLSearchParams(window.location.search);
   var voltar = busca.get('voltar');
   var botao = document.getElementById('voltar-reserva');
